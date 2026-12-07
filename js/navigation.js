@@ -1,0 +1,57 @@
+(() => {
+const { routes } = window.HeapwiseCurriculum;
+
+const navLinks = [...document.querySelectorAll(".nav-link[data-route]")];
+const breadcrumb = document.querySelector("#breadcrumb-current");
+const sidebar = document.querySelector("#sidebar");
+const scrim = document.querySelector("#mobile-scrim");
+const menuButton = document.querySelector("#mobile-menu");
+
+function routeFromLocation() {
+  const key = location.hash.replace(/^#/, "") || "overview";
+  return Object.hasOwn(routes, key) ? key : "overview";
+}
+
+function setActiveRoute(route) {
+  const info = routes[route] || routes.overview;
+  breadcrumb.textContent = info.title;
+  navLinks.forEach((link) => {
+    const active = link.dataset.route === route;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  closeMobileNav();
+}
+
+function openMobileNav() {
+  sidebar.classList.add("is-open");
+  scrim.hidden = false;
+  menuButton.setAttribute("aria-expanded", "true");
+  menuButton.setAttribute("aria-label", "Close navigation");
+  sidebar.querySelector(".nav-link")?.focus();
+}
+
+function closeMobileNav() {
+  sidebar.classList.remove("is-open");
+  scrim.hidden = true;
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation");
+}
+
+function initializeNavigation(onNavigate) {
+  document.addEventListener("click", (event) => {
+    const routeTrigger = event.target.closest("[data-route]");
+    if (routeTrigger && routeTrigger.tagName !== "A") {
+      location.hash = routeTrigger.dataset.route;
+    }
+  });
+  window.addEventListener("hashchange", onNavigate);
+  menuButton.addEventListener("click", () => sidebar.classList.contains("is-open") ? closeMobileNav() : openMobileNav());
+  scrim.addEventListener("click", closeMobileNav);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && sidebar.classList.contains("is-open")) menuButton.focus(), closeMobileNav();
+  });
+}
+window.HeapwiseNavigation = { routeFromLocation, setActiveRoute, initializeNavigation };
+})();

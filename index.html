@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="A guided course in priority queues, heaps, and Heap Sort. Learn at your own pace with visual explanations and hands-on practice.">
+    <title>Heapwise — Priority Queues & Heap Sort</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/curriculum.js"></script>
+    <script defer src="js/progress.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/dashboard.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+        <a class="brand" href="#overview" aria-label="Heapwise course overview">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">heapwise<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-course">
+          <div class="course-avatar" aria-hidden="true">PQ</div>
+          <div class="sidebar-course-copy"><span class="eyebrow">YOUR COURSE</span><strong>Priority Queues<br>&amp; Heap Sort</strong></div>
+        </div>
+
+        <nav class="primary-nav" aria-label="Main menu">
+          <span class="nav-label">LEARN</span>
+          <a class="nav-link is-active" href="#overview" data-route="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+          <a class="nav-link" href="#modules" data-route="modules"><span class="nav-icon nav-icon-grid" aria-hidden="true">▦</span>Course modules<span class="nav-count">11</span></a>
+          <a class="nav-link" href="#labs" data-route="labs"><span class="nav-icon" aria-hidden="true">⌘</span>Interactive labs<span class="nav-dot"></span></a>
+          <a class="nav-link" href="#code" data-route="code"><span class="nav-icon nav-icon-code" aria-hidden="true">&lt;/&gt;</span>Code library</a>
+          <span class="nav-label nav-label-spaced">YOUR WORK</span>
+          <a class="nav-link" href="#practice" data-route="practice"><span class="nav-icon" aria-hidden="true">◉</span>Practice problems</a>
+          <a class="nav-link" href="#quizzes" data-route="quizzes"><span class="nav-icon" aria-hidden="true">☷</span>Knowledge checks</a>
+          <a class="nav-link" href="#progress" data-route="progress"><span class="nav-icon" aria-hidden="true">◷</span>My progress</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note"><span class="note-spark" aria-hidden="true">✳</span><p><strong>Small steps,</strong><br>strong foundations.</p><span class="note-line" aria-hidden="true"></span></div>
+          <div class="sidebar-footer"><span class="status-indicator"></span><span>Self-paced learning</span><button class="icon-button help-button" aria-label="About this course" data-route="about" type="button">?</button></div>
+        </div>
+      </aside>
+
+      <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+      <main class="main-panel" id="main-content" tabindex="-1">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" type="button"><span></span><span></span></button>
+          <div class="breadcrumb"><span>Learning path</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="course-progress-mini" aria-label="Course progress">
+              <span>COURSE PROGRESS</span><strong id="top-progress-label">0%</strong>
+              <div class="mini-progress-track"><span id="top-progress-bar"></span></div>
+            </div>
+            <span class="topbar-divider"></span>
+            <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme" type="button"><span class="theme-glyph" aria-hidden="true">◐</span></button>
+            <div class="profile-chip" aria-label="Your learning space"><span class="profile-avatar">L</span><span class="profile-name">Learner</span><span class="profile-chevron" aria-hidden="true">⌄</span></div>
+          </div>
+        </header>
+
+        <div class="page-content" id="page-content" aria-live="polite"></div>
+        <footer class="page-footer"><span>Made for curious minds.</span><span>11 modules <i>·</i> learn at your pace</span></footer>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
