@@ -3,48 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7f5">
-    <meta name="description" content="A guided course in priority queues, heaps, and Heap Sort. Learn at your own pace with visual explanations and hands-on practice.">
-    <title>Heapwise — Priority Queues & Heap Sort</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=3">
-    <script defer src="js/curriculum.js?v=2"></script>
+    <meta name="theme-color" content="#f4f1e9">
+    <meta name="description" content="Nexus Education by Alpha Nexus: a guided, original course in priority queues, heaps, and Heap Sort.">
+    <title>Nexus Education — Alpha Nexus</title>
+    <link rel="icon" type="image/svg+xml" href="assets/alpha-nexus.svg">
+    <link rel="stylesheet" href="css/style.css?v=4">
+    <script defer src="js/curriculum.js?v=4"></script>
     <script defer src="js/progress.js?v=2"></script>
-    <script defer src="js/navigation.js?v=2"></script>
-    <script defer src="js/dashboard.js?v=2"></script>
+    <script defer src="js/navigation.js?v=4"></script>
+    <script defer src="js/dashboard.js?v=4"></script>
     <script defer src="lessons/module-01.js?v=2"></script>
     <script defer src="lessons/module-02.js?v=2"></script>
     <script defer src="lessons/module-03.js?v=2"></script>
     <script defer src="lessons/module-04.js?v=2"></script>
-    <script defer src="js/lesson-renderer.js?v=2"></script>
-    <script defer src="js/app.js?v=2"></script>
+    <script defer src="lessons/module-05.js?v=1"></script>
+    <script defer src="lessons/module-06.js?v=1"></script>
+    <script defer src="lessons/module-07.js?v=2"></script>
+    <script defer src="lessons/module-08.js?v=3"></script>
+    <script defer src="js/lesson-renderer.js?v=4"></script>
+    <script defer src="js/app.js?v=4"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
       <aside class="sidebar" id="sidebar" aria-label="Course navigation">
-        <a class="brand" href="#overview" aria-label="Heapwise course overview">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="brand-name">heapwise<span class="brand-period">.</span></span>
+        <a class="brand" href="#overview" aria-label="Nexus Education course overview by Alpha Nexus">
+          <img class="brand-logo" src="assets/alpha-nexus.svg" alt="">
+          <span class="brand-lockup"><strong>Alpha Nexus</strong><span>Nexus Education</span></span>
         </a>
 
         <div class="sidebar-course">
           <div class="course-avatar" aria-hidden="true">PQ</div>
-          <div class="sidebar-course-copy"><span class="eyebrow">YOUR COURSE</span><strong>Priority Queues<br>&amp; Heap Sort</strong></div>
+          <div class="sidebar-course-copy"><span class="eyebrow">COURSE 01</span><strong>Priority Queues<br>&amp; Heap Sort</strong></div>
         </div>
 
         <nav class="primary-nav" aria-label="Main menu">
-          <span class="nav-label">LEARN</span>
+          <span class="nav-label">COURSE</span>
           <a class="nav-link is-active" href="#overview" data-route="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
           <a class="nav-link" href="#modules" data-route="modules"><span class="nav-icon nav-icon-grid" aria-hidden="true">▦</span>Course modules<span class="nav-count">11</span></a>
           <a class="nav-link" href="#labs" data-route="labs"><span class="nav-icon" aria-hidden="true">⌘</span>Interactive labs<span class="nav-dot"></span></a>
           <a class="nav-link" href="#code" data-route="code"><span class="nav-icon nav-icon-code" aria-hidden="true">&lt;/&gt;</span>Code library</a>
-          <span class="nav-label nav-label-spaced">YOUR WORK</span>
+          <span class="nav-label nav-label-spaced">STUDY</span>
           <a class="nav-link" href="#practice" data-route="practice"><span class="nav-icon" aria-hidden="true">◉</span>Practice problems</a>
           <a class="nav-link" href="#quizzes" data-route="quizzes"><span class="nav-icon" aria-hidden="true">☷</span>Knowledge checks</a>
           <a class="nav-link" href="#progress" data-route="progress"><span class="nav-icon" aria-hidden="true">◷</span>My progress</a>
+        </nav>
+
+        <nav class="module-nav" aria-label="Available modules">
+          <span class="nav-label">READING PATH</span>
+          <div id="sidebar-modules"></div>
+          <a class="module-nav-all" href="#modules">View all eleven modules <span aria-hidden="true">→</span></a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -70,7 +78,7 @@
         </header>
 
         <div class="page-content" id="page-content" aria-live="polite"></div>
-        <footer class="page-footer"><span>Made for curious minds.</span><span>11 modules <i>·</i> learn at your pace</span></footer>
+        <footer class="page-footer"><span>Research. Engineer. Innovate.</span><span>Nexus Education <i>·</i> by Alpha Nexus</span></footer>
       </main>
     </div>
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>

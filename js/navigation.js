@@ -1,15 +1,18 @@
 (() => {
-const { routes } = window.HeapwiseCurriculum;
+const { routes, modules } = window.HeapwiseCurriculum;
 
 const navLinks = [...document.querySelectorAll(".nav-link[data-route]")];
 const breadcrumb = document.querySelector("#breadcrumb-current");
 const sidebar = document.querySelector("#sidebar");
 const scrim = document.querySelector("#mobile-scrim");
 const menuButton = document.querySelector("#mobile-menu");
+const moduleNav = document.querySelector("#sidebar-modules");
+
+moduleNav.innerHTML = modules.filter((module) => module.ready).map((module) => `<a class="module-nav-link" href="#lesson-${module.id}" data-module-route="lesson-${module.id}"><span>${module.id}</span><strong>${module.title}</strong></a>`).join("");
 
 function routeFromLocation() {
   const key = location.hash.replace(/^#/, "") || "overview";
-  if (/^lesson-(0[1-4])$/.test(key)) return key;
+  if (/^lesson-(0[1-8])$/.test(key)) return key;
   return Object.hasOwn(routes, key) ? key : "overview";
 }
 
@@ -21,6 +24,10 @@ function setActiveRoute(route) {
     const active = link.dataset.route === route || (lesson && link.dataset.route === "modules");
     link.classList.toggle("is-active", active);
     if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  moduleNav.querySelectorAll("[data-module-route]").forEach((link) => {
+    if (link.dataset.moduleRoute === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
   closeMobileNav();

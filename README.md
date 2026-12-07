@@ -1,72 +1,77 @@
-# Heapwise — Priority Queues & Heap Sort
+# Nexus Education — Alpha Nexus
 
-A static, self-paced learning platform for undergraduate data structures. The application uses HTML, CSS, and browser-native JavaScript; it has no backend, package manager, or build step.
+Nexus Education is a static, self-paced data-structures course built by Alpha Nexus for undergraduate students. The site uses semantic HTML, CSS, and browser-native JavaScript. It has no backend, dependencies, package manager, or build step.
 
 ## Run locally
 
-Open `index.html` directly in a modern browser, or serve this folder with a static file server. For example, with Python installed:
+Open index.html directly in a modern browser, or run a static server from this folder:
 
-```sh
-python -m http.server 8000
-```
+    python -m http.server 8000
 
-Then open `http://localhost:8000`.
+Then open http://localhost:8000.
 
-## Current implementation status
+## Implementation status
 
 ### Stage 1 — Foundation: complete
 
-- Responsive sidebar, mobile navigation, theme preference, and hash-based routes.
-- Dashboard, course map, and progress overview.
-- Browser `localStorage` progress schema for completed chapters, exercise checks, quiz attempts, and last position.
+- Responsive hash-routed shell, module navigation, course map, dashboard, and progress view.
+- Light and dark themes, including saved theme preference.
+- Browser localStorage progress for completed chapters, exercises, quiz attempts, and last position.
 
-### Stage 2 — Educational content: in progress
+### Stage 2 — Educational content: Modules 01–08 complete
 
-Modules **01–04 are implemented** as full chapters with outcomes, authored explanations, original SVG/HTML diagrams, pseudocode, C11 programs with sample input/output and complexity notes, common mistakes, exercises with hidden solutions, interactive knowledge checks, and attributed references:
+Each available chapter has learning objectives, original explanations, diagrams, examples, pseudocode where applicable, C11 programs with sample input/output and complexity analysis, common mistakes, practice with hidden solutions, knowledge checks with explanations, and direct attributed references.
 
-1. Programming and data structure fundamentals
-2. Arrays and fundamental operations
-3. Stacks, queues, circular queues, and linked lists
-4. Tree terminology, binary-tree shapes, representations, and introductory BST comparison
+1. Programming and data structure fundamentals.
+2. Arrays and fundamental operations.
+3. Stacks, queues, circular queues, and linked lists.
+4. Tree terminology, binary-tree shapes, representations, and introductory BST comparison.
+5. Priority queues, stable equal-priority handling, and unsorted / sorted array implementations.
+6. Heap structure, complete-tree and heap-order properties, index formulas, and C11 validation examples.
+7. Max/min heap insertion and extraction, sift-up/down, recursive and iterative repair, checked C11 operations, and edge cases.
+8. Repeated-insertion and bottom-up construction, max/min dry runs, a height-based linear-time derivation, and C11 builders.
 
-Modules 05–11 remain planned. Stage 3 visualizers have not started.
+Modules 09–11 remain planned. Stage 3 interactive visualizers have not started.
 
 ## Architecture
 
-```text
-index.html
-css/
-  style.css              CSS entry point
-  tokens.css             Design tokens, reset, light/dark themes
-  layout.css             Sidebar, top bar, page shell
-  components.css         Dashboard, lesson components, diagrams, code, quizzes
-  responsive.css         Tablet/mobile layouts and reading adjustments
-js/
-  app.js                 Routes, rendering, theme and delegated UI events
-  navigation.js          Hash navigation and mobile navigation
-  curriculum.js          Module metadata and route metadata
-  dashboard.js           Dashboard content and progress-aware next step
-  progress.js            Versioned localStorage progress/theme functions
-  lesson-renderer.js     Shared chapter template, C formatting, quiz/exercise UI
-lessons/
-  module-01.js            Fundamentals and algorithm analysis
-  module-02.js            Array concepts and operations
-  module-03.js            Stacks, queues, circular queue, linked list
-  module-04.js            Trees, binary-tree shapes and representations
-```
+    index.html
+    assets/
+      alpha-nexus.svg       Embedded transparent brand mark, also used as favicon
+    css/
+      style.css             CSS entry point
+      tokens.css            Design tokens, reset, light/dark themes
+      layout.css            Sidebar, top bar, page shell
+      components.css        Dashboard, lesson components, diagrams, code, quizzes
+      responsive.css        Tablet/mobile layouts and reading adjustments
+      editorial.css         Alpha Nexus editorial design system and responsive overrides
+    js/
+      app.js                Routes, rendering, theme and delegated UI events
+      navigation.js         Hash navigation, direct lesson links, and mobile navigation
+      curriculum.js         Module metadata and route metadata
+      dashboard.js          Progress-aware editorial dashboard
+      progress.js           Versioned localStorage progress/theme functions
+      lesson-renderer.js    Shared chapter template, C formatting, quiz/exercise UI
+    lessons/
+      module-01.js          Fundamentals and algorithm analysis
+      module-02.js          Array concepts and operations
+      module-03.js          Stacks, queues, circular queue, linked list
+      module-04.js          Trees, binary-tree shapes and representations
+      module-05.js          Priority queues and two array implementations
+      module-06.js          Heap properties, array representations, and checks
+      module-07.js          Heap insertion, extraction, repair strategies, and C11 operations
+      module-08.js          Repeated and bottom-up heap construction with complexity derivation
 
-Classic scripts load in order so the site remains compatible with `file://` browser launches as well as a static server. Lesson routes use `#lesson-01` through `#lesson-04`; the shared renderer supplies the table of contents, chapter navigation, code blocks, checks, exercises, references, and completion control. New lessons can be added as data files following `lessons/module-01.js` and registered in `index.html`.
+Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-08. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. New chapter data should follow the existing lessons/module-05.js schema and be registered in index.html.
 
 ## Progress storage
 
-The app stores a versioned record in `localStorage` under `heapwise.progress.v1`. Completing a module, answering a knowledge check, or marking an exercise updates that record. Theme preference is stored separately under `heapwise.theme`. Progress stays in the current browser and is not synced to a server.
+Progress remains in the existing versioned record under heapwise.progress.v1. Completed chapters, quiz results, completed exercises, and last position persist in the current browser. Theme preference remains under heapwise.theme. Nothing is synced to a server.
 
 ## C examples
 
-Each displayed program is standalone. On a machine with GCC, compile it with:
+Programs are standalone and written for C11. Compile with GCC or another C11 compiler:
 
-```sh
-gcc -std=c11 -Wall -Wextra -Werror example.c -o example
-```
+    gcc -std=c11 -Wall -Wextra -Werror example.c -o example
 
-Every example includes a sample output and a time/space complexity note in the chapter.
+The examples in Modules 05–08 have been compiled with strict warnings. Their output is listed beside each code block in the lesson.

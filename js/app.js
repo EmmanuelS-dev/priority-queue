@@ -23,7 +23,7 @@ function renderModuleCatalog() {
       return `<${item.ready ? "a" : "article"} class="catalog-card ${item.ready ? "catalog-card-link" : ""}" ${item.ready ? `href="#lesson-${item.id}"` : ""}>${card}</${item.ready ? "a" : "article"}>`;
     }).join("")}</div></section>`;
   }).join("");
-  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. Modules 01–04 are ready to study; the later modules remain on the roadmap.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">✳</span><span><strong>Begin with the foundations.</strong> Modules 01–04 include full chapters, C examples, diagrams, exercises, and knowledge checks.</span></div>${cards}`;
+  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. Modules 01–08 are available; Modules 09–11 remain on the roadmap.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">↳</span><span><strong>Begin with the foundations.</strong> The eight available chapters include authored lessons, C examples, diagrams, exercises, knowledge checks, and references.</span></div>${cards}`;
 }
 
 const hubs = {
@@ -40,11 +40,11 @@ function renderHub(config) {
 function renderProgress() {
   const progress = getProgress();
   const summary = getProgressSummary(progress, modules.length);
-  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your module, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">✳</span><span>Progress for Modules 01–04 updates as you complete chapters, exercises, and knowledge checks. Modules 05–11 will become trackable as those lessons are built.</span></div></section>`;
+  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your module, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">↳</span><span>Progress for Modules 01–08 updates as you complete chapters, exercises, and knowledge checks. Modules 09–11 are planned for a later content stage.</span></div></section>`;
 }
 
 function renderAbout() {
-  return `${pageHeading("ABOUT HEAPWISE", "A solid foundation makes everything easier.", "Heapwise is a self-paced course for undergraduate students who know introductory C and want to understand priority queues, heaps, and Heap Sort with confidence.")}<section class="content-panel"><div class="section-heading"><div><h2>How the course is organized</h2><p>Concepts build on each other, so you can see the reason behind each operation.</p></div></div><div class="module-catalog"><article class="catalog-card"><span class="catalog-number">01</span><span><strong>Start from what you know</strong><p>Begin with data structures, arrays, familiar linear structures, and tree fundamentals.</p></span></article><article class="catalog-card"><span class="catalog-number">02</span><span><strong>See how the structure behaves</strong><p>Follow operations with diagrams, step-by-step explanations, and runnable C examples.</p></span></article><article class="catalog-card"><span class="catalog-number">03</span><span><strong>Practice with feedback</strong><p>Try visual labs, dry runs, exercises, and knowledge checks as you progress.</p></span></article><article class="catalog-card"><span class="catalog-number">04</span><span><strong>Keep your own pace</strong><p>Your learning position and completed work will be saved in this browser.</p></span></article></div></section>`;
+  return `${pageHeading("ABOUT NEXUS EDUCATION", "A solid foundation makes everything easier.", "Nexus Education is a self-paced undergraduate course built by Alpha Nexus for students who know introductory C and want to understand priority queues, heaps, and Heap Sort with confidence.")}<section class="content-panel"><div class="section-heading"><div><h2>How the course is organized</h2><p>Concepts build on each other, so you can see the reason behind each operation.</p></div></div><div class="module-catalog"><article class="catalog-card"><span class="catalog-number">01</span><span><strong>Start from what you know</strong><p>Begin with data structures, arrays, familiar linear structures, and tree fundamentals.</p></span></article><article class="catalog-card"><span class="catalog-number">02</span><span><strong>Connect behavior to representation</strong><p>Compare the work required by array-based priority queues and heap structures.</p></span></article><article class="catalog-card"><span class="catalog-number">03</span><span><strong>Practice with feedback</strong><p>Lessons include diagrams, C11 examples, exercises, and knowledge checks.</p></span></article><article class="catalog-card"><span class="catalog-number">04</span><span><strong>Keep your own pace</strong><p>Your learning position and completed work are stored in this browser.</p></span></article></div></section>`;
 }
 
 function renderLesson(route) {
@@ -59,14 +59,14 @@ function renderRoute(route) {
   else if (route === "modules") page.innerHTML = renderModuleCatalog();
   else if (route === "progress") page.innerHTML = renderProgress();
   else if (route === "about") page.innerHTML = renderAbout();
-  else if (/^lesson-0[1-4]$/.test(route)) page.innerHTML = renderLesson(route);
+  else if (/^lesson-0[1-8]$/.test(route)) page.innerHTML = renderLesson(route);
   else page.innerHTML = renderHub(hubs[route] || hubs.labs);
   updateDateLabel();
   if (route.startsWith("lesson-")) window.HeapwiseLessonRenderer.initializeArrayDemos(page);
   updateProgressChrome();
   document.title = route.startsWith("lesson-") && window.HeapwiseLessons[route]
-    ? `${window.HeapwiseLessons[route].title} — Heapwise`
-    : "Heapwise — Priority Queues & Heap Sort";
+    ? `${window.HeapwiseLessons[route].title} — Nexus Education`
+    : "Nexus Education — Alpha Nexus";
   document.querySelector("#main-content").focus({ preventScroll: true });
 }
 
