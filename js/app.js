@@ -16,9 +16,14 @@ function renderModuleCatalog() {
   const groups = [...new Set(modules.map((item) => item.area))];
   const cards = groups.map((group) => {
     const groupModules = modules.filter((item) => item.area === group);
-    return `<section class="catalog-group"><div class="section-heading"><div><h2>${group}</h2><p>${groupModules.length} ${groupModules.length === 1 ? "module" : "modules"} in this part of the course</p></div></div><div class="module-catalog">${groupModules.map((item) => `<article class="catalog-card"><span class="catalog-number">${item.id}</span><span><strong>${item.title}</strong><p>${item.detail}</p></span><span class="catalog-tag">Planned</span></article>`).join("")}</div></section>`;
+    return `<section class="catalog-group"><div class="section-heading"><div><h2>${group}</h2><p>${groupModules.filter((item) => item.ready).length} of ${groupModules.length} modules ready</p></div></div><div class="module-catalog">${groupModules.map((item) => {
+      const isDone = getProgress().completedLessons.includes(item.id);
+      const status = item.ready ? (isDone ? "Completed" : "Ready to learn") : "Planned";
+      const card = `<span class="catalog-number">${item.id}</span><span><strong>${item.title}</strong><p>${item.detail}</p></span><span class="catalog-tag">${status}</span>`;
+      return `<${item.ready ? "a" : "article"} class="catalog-card ${item.ready ? "catalog-card-link" : ""}" ${item.ready ? `href="#lesson-${item.id}"` : ""}>${card}</${item.ready ? "a" : "article"}>`;
+    }).join("")}</div></section>`;
   }).join("");
-  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. Each lesson will pair clear explanations with examples and opportunities to try the idea yourself.")}<div class="callout" style="margin-bottom:20px"><span class="callout-icon" aria-hidden="true">✳</span><span><strong>Course map ready.</strong> Lesson content is the next build stage. These module outlines show how the complete course will fit together.</span></div>${cards}`;
+  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. Modules 01–04 are ready to study; the later modules remain on the roadmap.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">✳</span><span><strong>Begin with the foundations.</strong> Modules 01–04 include full chapters, C examples, diagrams, exercises, and knowledge checks.</span></div>${cards}`;
 }
 
 const hubs = {
@@ -35,11 +40,17 @@ function renderHub(config) {
 function renderProgress() {
   const progress = getProgress();
   const summary = getProgressSummary(progress, modules.length);
-  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your lesson, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Lessons completed</span><strong>${summary.completedLessons}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">✳</span><span>Learning progress will begin to fill in when lesson content is available. For now, you can explore the course map and see how the course is structured.</span></div></section>`;
+  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your module, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">✳</span><span>Progress for Modules 01–04 updates as you complete chapters, exercises, and knowledge checks. Modules 05–11 will become trackable as those lessons are built.</span></div></section>`;
 }
 
 function renderAbout() {
   return `${pageHeading("ABOUT HEAPWISE", "A solid foundation makes everything easier.", "Heapwise is a self-paced course for undergraduate students who know introductory C and want to understand priority queues, heaps, and Heap Sort with confidence.")}<section class="content-panel"><div class="section-heading"><div><h2>How the course is organized</h2><p>Concepts build on each other, so you can see the reason behind each operation.</p></div></div><div class="module-catalog"><article class="catalog-card"><span class="catalog-number">01</span><span><strong>Start from what you know</strong><p>Begin with data structures, arrays, familiar linear structures, and tree fundamentals.</p></span></article><article class="catalog-card"><span class="catalog-number">02</span><span><strong>See how the structure behaves</strong><p>Follow operations with diagrams, step-by-step explanations, and runnable C examples.</p></span></article><article class="catalog-card"><span class="catalog-number">03</span><span><strong>Practice with feedback</strong><p>Try visual labs, dry runs, exercises, and knowledge checks as you progress.</p></span></article><article class="catalog-card"><span class="catalog-number">04</span><span><strong>Keep your own pace</strong><p>Your learning position and completed work will be saved in this browser.</p></span></article></div></section>`;
+}
+
+function renderLesson(route) {
+  const lesson = window.HeapwiseLessons?.[route];
+  if (!lesson) return renderModuleCatalog();
+  return window.HeapwiseLessonRenderer.render(lesson, modules);
 }
 
 function renderRoute(route) {
@@ -48,9 +59,14 @@ function renderRoute(route) {
   else if (route === "modules") page.innerHTML = renderModuleCatalog();
   else if (route === "progress") page.innerHTML = renderProgress();
   else if (route === "about") page.innerHTML = renderAbout();
+  else if (/^lesson-0[1-4]$/.test(route)) page.innerHTML = renderLesson(route);
   else page.innerHTML = renderHub(hubs[route] || hubs.labs);
   updateDateLabel();
+  if (route.startsWith("lesson-")) window.HeapwiseLessonRenderer.initializeArrayDemos(page);
   updateProgressChrome();
+  document.title = route.startsWith("lesson-") && window.HeapwiseLessons[route]
+    ? `${window.HeapwiseLessons[route].title} — Heapwise`
+    : "Heapwise — Priority Queues & Heap Sort";
   document.querySelector("#main-content").focus({ preventScroll: true });
 }
 
@@ -78,11 +94,65 @@ function applyTheme(theme) {
 
 initializeNavigation(() => renderRoute(routeFromLocation()));
 document.addEventListener("click", (event) => {
+  const action = event.target.closest("[data-action]");
+  if (action?.dataset.action === "mark-lesson") {
+    const lessonId = action.dataset.lessonId;
+    const progress = getProgress();
+    if (!progress.completedLessons.includes(lessonId)) {
+      progress.completedLessons.push(lessonId);
+      progress.lastPosition = `lesson-${lessonId}`;
+      window.HeapwiseProgress.saveProgress(progress);
+    }
+    renderRoute(`lesson-${lessonId}`);
+    showToast(`Module ${lessonId} marked complete.`);
+    return;
+  }
+  if (action?.dataset.action === "copy-code") {
+    const code = action.closest(".code-example")?.querySelector("code")?.textContent || "";
+    if (!navigator.clipboard) showToast("Copy is unavailable in this browser context.");
+    else navigator.clipboard.writeText(code).then(() => showToast("Code copied to clipboard.")).catch(() => showToast("Copy is unavailable in this browser context."));
+    return;
+  }
+  if (action?.dataset.action === "array-insert" || action?.dataset.action === "array-delete" || action?.dataset.action === "array-update" || action?.dataset.action === "array-traverse") {
+    window.HeapwiseLessonRenderer.runArrayDemo(action.closest(".array-demo"), action.dataset.action);
+    return;
+  }
   const resetButton = event.target.closest('[data-action="reset-progress"]');
   if (!resetButton) return;
   clearProgress();
   renderRoute("progress");
   showToast("Learning progress has been reset.");
+});
+document.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-exercise]")) return;
+  const progress = getProgress();
+  const id = event.target.dataset.exercise;
+  const next = new Set(progress.completedExercises);
+  if (event.target.checked) next.add(id); else next.delete(id);
+  progress.completedExercises = [...next];
+  window.HeapwiseProgress.saveProgress(progress);
+});
+document.addEventListener("submit", (event) => {
+  const form = event.target.closest("form[data-quiz-id]");
+  if (!form) return;
+  event.preventDefault();
+  const selected = form.querySelector("input[type=radio]:checked");
+  const feedback = form.querySelector(".quiz-feedback");
+  if (!selected) {
+    feedback.hidden = false;
+    feedback.className = "quiz-feedback is-prompt";
+    feedback.textContent = "Choose an answer first, then check your thinking.";
+    return;
+  }
+  const correct = selected.value === form.dataset.correct;
+  feedback.hidden = false;
+  feedback.className = `quiz-feedback ${correct ? "is-correct" : "is-incorrect"}`;
+  feedback.textContent = `${correct ? "That’s right." : "Not quite yet."} ${form.dataset.explanation}`;
+  const progress = getProgress();
+  progress.quizResults = progress.quizResults.filter((result) => result.quizId !== form.dataset.quizId);
+  progress.quizResults.push({ quizId: form.dataset.quizId, answer: selected.value, correct, answeredAt: new Date().toISOString() });
+  window.HeapwiseProgress.saveProgress(progress);
+  updateProgressChrome();
 });
 themeButton.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 applyTheme(getTheme());

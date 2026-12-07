@@ -9,14 +9,16 @@ const menuButton = document.querySelector("#mobile-menu");
 
 function routeFromLocation() {
   const key = location.hash.replace(/^#/, "") || "overview";
+  if (/^lesson-(0[1-4])$/.test(key)) return key;
   return Object.hasOwn(routes, key) ? key : "overview";
 }
 
 function setActiveRoute(route) {
+  const lesson = window.HeapwiseLessons?.[route];
   const info = routes[route] || routes.overview;
-  breadcrumb.textContent = info.title;
+  breadcrumb.textContent = lesson ? `Module ${lesson.id} · ${lesson.title}` : info.title;
   navLinks.forEach((link) => {
-    const active = link.dataset.route === route;
+    const active = link.dataset.route === route || (lesson && link.dataset.route === "modules");
     link.classList.toggle("is-active", active);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -46,7 +48,11 @@ function initializeNavigation(onNavigate) {
       location.hash = routeTrigger.dataset.route;
     }
   });
-  window.addEventListener("hashchange", onNavigate);
+  window.addEventListener("hashchange", () => {
+    const fragment = location.hash.replace(/^#/, "");
+    if (fragment && document.getElementById(fragment)) return;
+    onNavigate();
+  });
   menuButton.addEventListener("click", () => sidebar.classList.contains("is-open") ? closeMobileNav() : openMobileNav());
   scrim.addEventListener("click", closeMobileNav);
   document.addEventListener("keydown", (event) => {

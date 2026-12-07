@@ -20,10 +20,14 @@
   .course-progress-mini { min-width: 114px; }
   .dashboard-lower { grid-template-columns: minmax(0,1.45fr) minmax(205px,.8fr); gap: 13px; }
   .hero-card { grid-template-columns: minmax(0,1.15fr) minmax(190px,.8fr); }
+  .lesson-grid { grid-template-columns: minmax(0,1fr) 165px; gap: 20px; }
+  .lesson-toc { padding: 12px 9px; }
 }
 @media (max-width: 640px) {
   .topbar { height: 59px; padding: 0 15px; }
   .topbar-actions { gap: 9px; margin-left: auto; }
+  .breadcrumb { flex: 1; white-space: nowrap; }
+  .breadcrumb > span:first-child,.breadcrumb-slash { display: none; }
   .course-progress-mini { min-width: 89px; }
   .course-progress-mini > span:first-child { font-size: 7px; }
   .topbar-divider { height: 22px; }
@@ -60,6 +64,33 @@
   .module-catalog { grid-template-columns: 1fr; }
   .progress-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .summary-tile:last-child { grid-column: 1 / -1; }
+  .lesson-grid { grid-template-columns: 1fr; }
+  .lesson-aside { position: static; grid-row: 1; }
+  .lesson-toc { display: flex; overflow-x: auto; align-items: center; gap: 11px; padding: 9px; white-space: nowrap; }
+  .lesson-toc > span { margin: 0; }
+  .lesson-toc a { flex: 0 0 auto; font-size: 8px; }
+  .aside-note { display: none; }
+  .lesson-header h1 { font-size: 28px; }
+  .lesson-intro { font-size: 11px; }
+  .objective-box { padding: 13px; }
+  .objective-box ul { grid-template-columns: 1fr; }
+  .lesson-section > h2 { font-size: 16px; }
+  .lesson-prose { font-size: 11px; }
+  .algorithm-flow { gap: 5px; padding: 9px 5px; }
+  .algorithm-flow > span { min-width: 0; flex: 1; padding: 8px 4px; font-size: 8px; }
+  .algorithm-flow small { font-size: 7px; }
+  .array-demo { padding: 10px; }
+  .array-demo-controls { gap: 6px; }
+  .array-demo-controls input { width: 61px; }
+  .array-demo-controls .button { padding: 0 8px; font-size: 8px; }
+  .array-demo-cells { gap: 3px; }
+  .array-demo-cell { min-height: 43px; }.array-demo-cell b { font-size: 9px; }
+  .lesson-figure { padding: 11px; }
+  .tree-shape-grid { gap: 6px; }
+  .tree-mini { padding: 7px; }
+  .lesson-completion { align-items: flex-start; flex-direction: column; }
+  .lesson-completion .button { width: 100%; }
+  .code-block { font-size: 9px; }
 }
 @media (max-width: 380px) {
   .course-progress-mini { min-width: 72px; }

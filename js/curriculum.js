@@ -1,9 +1,9 @@
 (() => {
 const modules = [
-  { id: "01", title: "Programming & data structure fundamentals", short: "Start with the building blocks", detail: "Data structures, ADTs, algorithms, and how we reason about efficiency.", time: "35 min", area: "Foundations" },
-  { id: "02", title: "Arrays & fundamental operations", short: "Understand indexed storage", detail: "Memory layout, access, insertion, deletion, searching, and C arrays.", time: "40 min", area: "Foundations" },
-  { id: "03", title: "Stacks, queues & linked lists", short: "Compare linear structures", detail: "Core operations and tradeoffs across the structures you already know.", time: "45 min", area: "Foundations" },
-  { id: "04", title: "Introduction to trees", short: "Read a tree from the root down", detail: "Tree vocabulary, binary-tree shapes, properties, and representations.", time: "40 min", area: "Foundations" },
+  { id: "01", title: "Programming & data structure fundamentals", short: "Start with the building blocks", detail: "Data structures, ADTs, algorithms, and how we reason about efficiency.", time: "35 min", area: "Foundations", ready: true },
+  { id: "02", title: "Arrays & fundamental operations", short: "Understand indexed storage", detail: "Memory layout, access, insertion, deletion, searching, and C arrays.", time: "40 min", area: "Foundations", ready: true },
+  { id: "03", title: "Stacks, queues & linked lists", short: "Compare linear structures", detail: "Core operations and tradeoffs across the structures you already know.", time: "45 min", area: "Foundations", ready: true },
+  { id: "04", title: "Introduction to trees", short: "Read a tree from the root down", detail: "Tree vocabulary, binary-tree shapes, properties, and representations.", time: "40 min", area: "Foundations", ready: true },
   { id: "05", title: "Priority queues", short: "Serve work by importance", detail: "The priority-queue ADT, tie-breaking, and sorted or unsorted arrays.", time: "50 min", area: "Core concepts" },
   { id: "06", title: "Heap data structures", short: "Connect trees to arrays", detail: "Complete trees, heap order, indexing, and min-heap versus max-heap.", time: "50 min", area: "Core concepts" },
   { id: "07", title: "Heap operations", short: "Keep the heap in order", detail: "Insert, extract, peek, and restore heap order one step at a time.", time: "55 min", area: "Core concepts" },
