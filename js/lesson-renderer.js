@@ -93,5 +93,5 @@ function runArrayDemo(demo, action) {
   paintArrayDemo(demo, values, capacity, changed);
 }
 
-window.HeapwiseLessonRenderer = { render, initializeArrayDemos, runArrayDemo };
+window.HeapwiseLessonRenderer = { render, initializeArrayDemos, runArrayDemo, highlightC };
 })();

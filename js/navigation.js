@@ -12,7 +12,7 @@ moduleNav.innerHTML = modules.filter((module) => module.ready).map((module) => `
 
 function routeFromLocation() {
   const key = location.hash.replace(/^#/, "") || "overview";
-  if (/^lesson-(0[1-8])$/.test(key)) return key;
+  if (/^lesson-(0[1-9]|1[01])$/.test(key)) return key;
   return Object.hasOwn(routes, key) ? key : "overview";
 }
 

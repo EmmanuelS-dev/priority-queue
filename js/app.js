@@ -23,7 +23,7 @@ function renderModuleCatalog() {
       return `<${item.ready ? "a" : "article"} class="catalog-card ${item.ready ? "catalog-card-link" : ""}" ${item.ready ? `href="#lesson-${item.id}"` : ""}>${card}</${item.ready ? "a" : "article"}>`;
     }).join("")}</div></section>`;
   }).join("");
-  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. Modules 01–08 are available; Modules 09–11 remain on the roadmap.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">↳</span><span><strong>Begin with the foundations.</strong> The eight available chapters include authored lessons, C examples, diagrams, exercises, knowledge checks, and references.</span></div>${cards}`;
+  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. All eleven chapters are now available.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">↳</span><span><strong>Begin with the foundations.</strong> Every chapter includes authored lessons, diagrams, exercises, knowledge checks, references, and C examples where they clarify the algorithm.</span></div>${cards}`;
 }
 
 const hubs = {
@@ -33,14 +33,39 @@ const hubs = {
   quizzes: { kicker: "KNOWLEDGE CHECKS", title: "Check what makes sense so far.", description: "Short, useful checks will help you spot what you understand and what you might want to revisit.", icon: "☷", heading: "Knowledge checks are planned", text: "Modules will include tracing, complexity, prediction, and concept questions with explanations for each answer." }
 };
 
-function renderHub(config) {
+function escapeStudyText(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function renderStudyHub(route) {
+  const available = modules.filter((module) => module.ready).map((module) => ({ module, lesson: window.HeapwiseLessons[`lesson-${module.id}`] })).filter(({ lesson }) => lesson);
+  if (route === "code") {
+    const examples = available.flatMap(({ module, lesson }) => (lesson.code || []).map((example, index) => ({ module, example, index })));
+    return `${pageHeading("C PROGRAMMING", "Course code library", "Complete C examples from the chapters, with input, output, and complexity notes beside each program.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">↳</span><span>Examples are standalone when labeled as programs. Open the chapter for the algorithm explanation and surrounding assumptions.</span></div>${examples.map(({ module, example, index }) => `<article class="code-example"><header class="code-example-head"><div><span class="code-language">MODULE ${module.id} · C11</span><h3>${example.title}</h3></div><button class="button button-quiet copy-code" type="button" data-action="copy-code" aria-label="Copy ${escapeStudyText(example.title)}">Copy code</button></header><p class="code-purpose">${example.purpose}</p><pre class="code-block"><code id="library-code-${module.id}-${index}" class="language-c">${window.HeapwiseLessonRenderer.highlightC(example.code)}</code></pre><div class="code-notes"><div><strong>Sample input</strong><code>${escapeStudyText(example.input)}</code></div><div><strong>Sample output</strong><code>${escapeStudyText(example.output)}</code></div></div><p class="complexity-note"><strong>Complexity:</strong> ${example.complexity}</p><a class="text-link" href="#lesson-${module.id}">Read Module ${module.id} <span aria-hidden="true">→</span></a></article>`).join("")}`;
+  }
+  if (route === "practice") {
+    const progress = getProgress();
+    const exercises = available.flatMap(({ module, lesson }) => (lesson.exercises || []).map((exercise) => ({ module, exercise })));
+    return `${pageHeading("PRACTICE", "Practice problems", "Exercises from across the course. Try each problem before opening its worked explanation; completion is saved in this browser.")}<div class="exercise-list">${exercises.map(({ module, exercise }) => `<article class="exercise-card"><div class="exercise-meta"><span>MODULE ${module.id} · ${exercise.level}</span><label class="exercise-done"><input type="checkbox" data-exercise="${exercise.id}" ${progress.completedExercises.includes(exercise.id) ? "checked" : ""}><span>Mark complete</span></label></div><h3>${exercise.prompt}</h3><details><summary>Show solution and explanation</summary><p>${exercise.solution}</p></details><a class="text-link" href="#lesson-${module.id}">Open chapter <span aria-hidden="true">→</span></a></article>`).join("")}</div>`;
+  }
+  const progress = getProgress();
+  const questions = available.flatMap(({ module, lesson }) => (lesson.quiz || []).map((question) => ({ module, question })));
+  return `${pageHeading("KNOWLEDGE CHECKS", "Course knowledge checks", "Questions from all eleven modules. Check your answer for immediate feedback and a saved attempt.")}<div class="knowledge-checks">${questions.map(({ module, question }) => {
+    const prior = progress.quizResults.find((result) => result.quizId === question.id);
+    const options = question.options.map((option, index) => `<label class="quiz-option"><input type="radio" name="${question.id}" value="${escapeStudyText(option)}" ${prior?.answer === option ? "checked" : ""}><span class="option-marker">${String.fromCharCode(65 + index)}</span><span>${option}</span></label>`).join("");
+    return `<form class="quiz-card" data-quiz-id="${question.id}" data-correct="${escapeStudyText(question.answer)}" data-explanation="${escapeStudyText(question.explanation)}"><div class="quiz-type">MODULE ${module.id} · ${question.type}</div><fieldset><legend>${question.prompt}</legend><div class="quiz-options">${options}</div></fieldset><div class="quiz-actions"><button class="button button-secondary" type="submit">Check my answer</button><p class="quiz-feedback ${prior ? (prior.correct ? "is-correct" : "is-incorrect") : ""}" role="status" aria-live="polite" ${prior ? "" : "hidden"}>${prior ? `<strong>${prior.correct ? "That’s right." : "Not quite yet."}</strong> ${question.explanation}` : ""}</p></div><a class="text-link" href="#lesson-${module.id}">Review Module ${module.id} <span aria-hidden="true">→</span></a></form>`;
+  }).join("")}</div>`;
+}
+
+function renderHub(config, route) {
+  if (["code", "practice", "quizzes"].includes(route)) return renderStudyHub(route);
   return `${pageHeading(config.kicker, config.title, config.description)}<section class="content-panel empty-state"><span class="empty-state-icon" aria-hidden="true">${config.icon}</span><h2>${config.heading}</h2><p>${config.text}</p><a class="button button-secondary" href="#modules">Explore the course map <span class="button-arrow" aria-hidden="true">→</span></a></section>`;
 }
 
 function renderProgress() {
   const progress = getProgress();
   const summary = getProgressSummary(progress, modules.length);
-  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your module, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">↳</span><span>Progress for Modules 01–08 updates as you complete chapters, exercises, and knowledge checks. Modules 09–11 are planned for a later content stage.</span></div></section>`;
+  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Your module, exercise, and quiz progress is stored in this browser, so it will be here when you come back.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Knowledge checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">↳</span><span>Progress for all eleven modules updates as you complete chapters, exercises, and knowledge checks.</span></div></section>`;
 }
 
 function renderAbout() {
@@ -59,8 +84,8 @@ function renderRoute(route) {
   else if (route === "modules") page.innerHTML = renderModuleCatalog();
   else if (route === "progress") page.innerHTML = renderProgress();
   else if (route === "about") page.innerHTML = renderAbout();
-  else if (/^lesson-0[1-8]$/.test(route)) page.innerHTML = renderLesson(route);
-  else page.innerHTML = renderHub(hubs[route] || hubs.labs);
+  else if (/^lesson-(0[1-9]|1[01])$/.test(route)) page.innerHTML = renderLesson(route);
+  else page.innerHTML = renderHub(hubs[route] || hubs.labs, route);
   updateDateLabel();
   if (route.startsWith("lesson-")) window.HeapwiseLessonRenderer.initializeArrayDemos(page);
   updateProgressChrome();

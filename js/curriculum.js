@@ -8,9 +8,9 @@ const modules = [
   { id: "06", title: "Heap data structures", short: "Connect trees to arrays", detail: "Complete-tree structure, heap order, array indexing, and min versus max heaps.", time: "55 min", area: "Priority & heaps", ready: true },
   { id: "07", title: "Heap operations", short: "Keep the heap in order", detail: "Insert, extract, peek, and restore heap order one step at a time.", time: "60 min", area: "Core concepts", ready: true },
   { id: "08", title: "Heap construction", short: "Build a heap efficiently", detail: "Repeated insertion and bottom-up construction, explained and compared.", time: "50 min", area: "Core concepts", ready: true },
-  { id: "09", title: "Heap Sort", short: "Turn a heap into an ordering", detail: "Build, extract, sift, and analyze an in-place sorting algorithm.", time: "60 min", area: "Core concepts" },
-  { id: "10", title: "Complexity & comparisons", short: "Choose the right structure", detail: "Compare common data structures and sorting algorithms by growth.", time: "40 min", area: "Put it together" },
-  { id: "11", title: "Applications & further learning", short: "See heaps at work", detail: "Scheduling, graph algorithms, event simulation, and Top-K problems.", time: "35 min", area: "Put it together" }
+  { id: "09", title: "Heap Sort", short: "Turn a heap into an ordering", detail: "Build, extract, sift, and analyze an in-place sorting algorithm.", time: "60 min", area: "Core concepts", ready: true },
+  { id: "10", title: "Complexity & comparisons", short: "Choose the right structure", detail: "Compare common data structures and sorting algorithms by growth.", time: "40 min", area: "Put it together", ready: true },
+  { id: "11", title: "Applications & further learning", short: "See heaps at work", detail: "Scheduling, graph algorithms, event simulation, and Top-K problems.", time: "35 min", area: "Put it together", ready: true }
 ];
 
 const routes = {

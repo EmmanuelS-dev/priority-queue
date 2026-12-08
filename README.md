@@ -18,9 +18,9 @@ Then open http://localhost:8000.
 - Light and dark themes, including saved theme preference.
 - Browser localStorage progress for completed chapters, exercises, quiz attempts, and last position.
 
-### Stage 2 — Educational content: Modules 01–08 complete
+### Stage 2 — Educational content: Modules 01–11 complete
 
-Each available chapter has learning objectives, original explanations, diagrams, examples, pseudocode where applicable, C11 programs with sample input/output and complexity analysis, common mistakes, practice with hidden solutions, knowledge checks with explanations, and direct attributed references.
+Each available chapter has learning objectives, original explanations, diagrams, examples, pseudocode where applicable, C11 programs when appropriate, common mistakes, practice with hidden solutions, knowledge checks with explanations, and direct attributed references. Code examples identify their sample input/output and complexity.
 
 1. Programming and data structure fundamentals.
 2. Arrays and fundamental operations.
@@ -30,8 +30,11 @@ Each available chapter has learning objectives, original explanations, diagrams,
 6. Heap structure, complete-tree and heap-order properties, index formulas, and C11 validation examples.
 7. Max/min heap insertion and extraction, sift-up/down, recursive and iterative repair, checked C11 operations, and edge cases.
 8. Repeated-insertion and bottom-up construction, max/min dry runs, a height-based linear-time derivation, and C11 builders.
+9. Sorting concepts, max-heap ascending and min-heap descending Heap Sort, a full eight-value trace, pseudocode, C11 programs, and complexity analysis.
+10. Big-O, Big-Omega, and Big-Theta; priority queue, heap/BST, construction, and sorting comparisons; a theoretical growth SVG.
+11. Scheduling, emergency response, packet scheduling, Dijkstra, Prim, Huffman, event simulation, Top-K, and optional next topics.
 
-Modules 09–11 remain planned. Stage 3 interactive visualizers have not started.
+All eleven educational modules are available. The repository also contains earlier interactive laboratory work; this content completion does not add further visualizers.
 
 ## Architecture
 
@@ -61,8 +64,11 @@ Modules 09–11 remain planned. Stage 3 interactive visualizers have not started
       module-06.js          Heap properties, array representations, and checks
       module-07.js          Heap insertion, extraction, repair strategies, and C11 operations
       module-08.js          Repeated and bottom-up heap construction with complexity derivation
+      module-09.js          Heap Sort, complete dry run, C11 ascending and descending programs
+      module-10.js          Complexity bounds, structure and sorting comparisons, growth diagram
+      module-11.js          Priority queue and heap applications, optional learning paths
 
-Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-08. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. New chapter data should follow the existing lessons/module-05.js schema and be registered in index.html.
+Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-11. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. Each lesson follows the existing lessons/module-05.js schema and is registered in index.html.
 
 ## Progress storage
 
@@ -74,4 +80,4 @@ Programs are standalone and written for C11. Compile with GCC or another C11 com
 
     gcc -std=c11 -Wall -Wextra -Werror example.c -o example
 
-The examples in Modules 05–08 have been compiled with strict warnings. Their output is listed beside each code block in the lesson.
+The examples in Modules 05–09 include complete C implementations. Module 09 provides standalone ascending and descending Heap Sort programs with strict input validation; compile each code block as a separate C11 program. Their sample input and output appear beside each code block in the lesson. Modules 10–11 focus on analysis and applications, so they use comparative reasoning rather than adding unrelated programs.
