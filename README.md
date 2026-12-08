@@ -34,7 +34,7 @@ Each available chapter has learning objectives, original explanations, diagrams,
 10. Big-O, Big-Omega, and Big-Theta; priority queue, heap/BST, construction, and sorting comparisons; a theoretical growth SVG.
 11. Scheduling, emergency response, packet scheduling, Dijkstra, Prim, Huffman, event simulation, Top-K, and optional next topics.
 
-All eleven educational modules are available. Stage 3 now includes Lab 01, the interactive Binary Heap Visualizer, and Lab 02, the Priority Queue Simulator. Lab 01 supports Min and Max Heap operations, deterministic step traces, playback controls, synchronized array and tree views, capacity limits, operation history, and contextual complexity notes. Lab 02 compares unsorted-array, sorted-array, and binary-heap priority queues side by side, including stable FIFO ties and live comparison, shift, and swap counts. The Heap Sort Laboratory is not implemented yet.
+All eleven educational modules are available. Stage 3 now includes Lab 01, the interactive Binary Heap Visualizer; Lab 02, the Priority Queue Simulator; and Lab 03, the Heap Sort Laboratory. Lab 01 supports Min and Max Heap operations, deterministic step traces, playback controls, synchronized array and tree views, capacity limits, operation history, and contextual complexity notes. Lab 02 compares unsorted-array, sorted-array, and binary-heap priority queues side by side, including stable FIFO ties and live comparison, shift, and swap counts. Lab 03 records bottom-up heap construction and each root extraction for ascending Max Heap and descending Min Heap sorts, with array/tree views, active heap boundaries, deterministic stepping/playback, and measured operation counters.
 
 ## Architecture
 
@@ -50,6 +50,7 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
       editorial.css         Alpha Nexus editorial design system and responsive overrides
       visualizers.css       Lab 01 heap visualizer components
       priority-queue.css    Lab 02 queue comparison and responsive views
+      heap-sort-lab.css     Lab 03 Heap Sort visualizer and responsive views
     js/
       app.js                Routes, rendering, theme and delegated UI events
       navigation.js         Hash navigation, direct lesson links, and mobile navigation
@@ -59,9 +60,11 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
       lesson-renderer.js    Shared chapter template, C formatting, quiz/exercise UI
       heap-core.js          DOM-independent heap operations and deterministic state traces
       heap-visualizer.js    Lab 01 rendering, recorded-step playback, controls, and history
+      heap-sort-core.js     DOM-independent iterative Heap Sort trace generation and invariants
+      heap-sort-lab.js      Lab 03 rendering, validation, controls, and recorded-trace playback
       priority-queue-core.js Pure operations for three priority queue representations
       priority-queue-simulator.js Lab 02 interface, visual comparison, metrics, and history
-      labs.js               Accessible Lab 01 / Lab 02 switcher within the Labs route
+      labs.js               Accessible Lab 01 / Lab 02 / Lab 03 switcher within the Labs route
     lessons/
       module-01.js          Fundamentals and algorithm analysis
       module-02.js          Array concepts and operations
@@ -77,16 +80,19 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
     tests/
       heap-core.test.js     Node built-in tests for heap algorithms and edge cases
       priority-queue-core.test.js Tests for stable ties, shared results, invariants, and costs
+      heap-sort-core.test.js Reference-sort, direction, invariant, boundary, counter, and snapshot tests for Lab 03
 
 Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-11. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. Each lesson follows the existing lessons/module-05.js schema and is registered in index.html.
 
-The Labs navigation opens `#labs`; tabs switch between Lab 01 and Lab 02 without changing routes. Lab 01 keeps the heap as a canonical array and derives the tree from zero-indexed parent/child relationships. Its DOM-independent core records each comparison, child choice, swap, and final state once; previous/next/playback all render that same trace. Switching heap type rebuilds the current values using bottom-up heap construction.
+The Labs navigation opens `#labs`; accessible tabs switch among all three laboratories without changing routes. Lab 01 keeps the heap as a canonical array and derives the tree from zero-indexed parent/child relationships. Its DOM-independent core records each comparison, child choice, swap, and final state once; previous/next/playback all render that same trace. Switching heap type rebuilds the current values using bottom-up heap construction.
 
 Lab 02 applies the same operations to three representations of the same elements. Values, numeric priorities, stable insertion sequence numbers, and unique IDs remain distinct. Equal priorities use FIFO order in Min and Max modes. The sorted array keeps the next item at its right end, so extraction is O(1) without shifting; the unsorted array scans to select and removes in place; the heap reuses item-aware operations and traces from the existing heap core. Mode changes rebuild the sorted and heap representations from retained elements.
 
+Lab 03 validates comma- or whitespace-separated safe integers (up to 15 for a readable tree), supports preset and random inputs, and invalidates a trace when the values or direction change. Its independent iterative algorithm uses bottom-up construction with `floor(n / 2) − 1`, a Max Heap for ascending output, and a Min Heap for descending output. Each immutable snapshot contains the complete array, active heap size, comparisons, swaps, heapify counts, extraction passes, highlighted indices, and an explanation. The tree is derived only from the active array prefix. Reset and playback navigate the same saved snapshots. The visualizer displays actual counters separately from theoretical O(n), O(n log n), and O(1) bounds.
+
 Run the heap-core automated tests with Node's built-in test runner (Node is only needed for this optional verification command, not to run the site):
 
-    node --test tests/heap-core.test.js tests/priority-queue-core.test.js
+    node --test tests/heap-core.test.js tests/priority-queue-core.test.js tests/heap-sort-core.test.js
 
 ## Progress storage
 

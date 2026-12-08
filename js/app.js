@@ -80,6 +80,7 @@ function renderLesson(route) {
 }
 
 function renderRoute(route) {
+  if (page.querySelector(".laboratory-shell")) window.HeapwiseLabs?.destroy(page);
   setActiveRoute(route);
   if (route === "overview") page.innerHTML = renderDashboard();
   else if (route === "modules") page.innerHTML = renderModuleCatalog();
