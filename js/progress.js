@@ -3,6 +3,7 @@ const STORAGE_KEY = "heapwise.progress.v1";
 const THEME_KEY = "heapwise.theme";
 let volatileProgress = null;
 let volatileTheme = "light";
+let hasVolatileTheme = false;
 
 function blankProgress() {
   return { completedLessons: [], quizResults: [], completedExercises: [], lastPosition: null };
@@ -48,6 +49,7 @@ function clearProgress() {
 }
 
 function getTheme() {
+  if (hasVolatileTheme) return volatileTheme;
   try {
     volatileTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   } catch {
@@ -58,7 +60,11 @@ function getTheme() {
 
 function setTheme(theme) {
   volatileTheme = theme === "dark" ? "dark" : "light";
-  try { localStorage.setItem(THEME_KEY, volatileTheme); } catch {
+  try {
+    localStorage.setItem(THEME_KEY, volatileTheme);
+    hasVolatileTheme = false;
+  } catch {
+    hasVolatileTheme = true;
     // Theme changes remain usable in memory when browser storage is unavailable.
   }
   document.documentElement.dataset.theme = volatileTheme;

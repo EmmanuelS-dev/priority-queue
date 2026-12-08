@@ -46,3 +46,17 @@ test("valid stored progress and theme retain their existing format", () => {
   api.saveProgress({ ...api.getProgress(), completedLessons: ["01", "02"] });
   assert.equal(JSON.parse(values.get("heapwise.progress.v1")).lastPosition, "lesson-01");
 });
+
+test("theme selection remains stable when storage reads work but writes fail", () => {
+  const values = new Map([["heapwise.theme", "light"]]);
+  const context = loadProgress({
+    getItem: (key) => values.get(key) || null,
+    setItem() { throw new Error("storage write denied"); },
+    removeItem: (key) => values.delete(key)
+  });
+  const api = context.window.HeapwiseProgress;
+
+  api.setTheme("dark");
+  assert.equal(api.getTheme(), "dark");
+  assert.equal(context.document.documentElement.dataset.theme, "dark");
+});

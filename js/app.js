@@ -8,8 +8,8 @@ const page = document.querySelector("#page-content");
 const themeButton = document.querySelector("#theme-toggle");
 const toastRegion = document.querySelector("#toast-region");
 
-function pageHeading(kicker, title, description) {
-  return `<header class="page-heading"><div class="welcome-kicker">${kicker}</div><h1>${title}</h1><p>${description}</p></header>`;
+function pageHeading(_kicker, title, description) {
+  return `<header class="page-heading"><h1>${title}</h1><p>${description}</p></header>`;
 }
 
 function renderModuleCatalog() {
@@ -23,7 +23,7 @@ function renderModuleCatalog() {
       return `<${item.ready ? "a" : "article"} class="catalog-card ${item.ready ? "catalog-card-link" : ""}" ${item.ready ? `href="#lesson-${item.id}"` : ""}>${card}</${item.ready ? "a" : "article"}>`;
     }).join("")}</div></section>`;
   }).join("");
-  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. All eleven chapters are now available.")}<div class="callout course-map-callout"><span class="callout-icon" aria-hidden="true">↳</span><span><strong>Begin with the foundations.</strong> Every chapter includes authored lessons, diagrams, exercises, knowledge checks, references, and C examples where they clarify the algorithm.</span></div>${cards}`;
+  return `${pageHeading("THE LEARNING PATH", "A course built step by step", "Eleven modules take you from foundational ideas to heaps, priority queues, and Heap Sort. All eleven chapters are now available.")}<div class="callout course-map-callout"><span><strong>Begin with the foundations.</strong> Every chapter includes authored lessons, diagrams, exercises, knowledge checks, references, and C examples where they clarify the algorithm.</span></div>${cards}`;
 }
 
 const hubs = {
@@ -61,14 +61,14 @@ function renderStudyHub(route) {
 function renderHub(config, route) {
   if (route === "labs" && window.HeapwiseLabs) return window.HeapwiseLabs.render("heap");
   if (["code", "practice", "quizzes"].includes(route)) return renderStudyHub(route);
-  return `${pageHeading(config.kicker, config.title, config.description)}<section class="content-panel empty-state"><span class="empty-state-icon" aria-hidden="true">${config.icon}</span><h2>${config.heading}</h2><p>${config.text}</p><a class="button button-secondary" href="#modules">Explore the course map <span class="button-arrow" aria-hidden="true">→</span></a></section>`;
+  return `${pageHeading(config.kicker, config.title, config.description)}<section class="content-panel empty-state"><h2>${config.heading}</h2><p>${config.text}</p><a class="button button-secondary" href="#modules">Explore the course map <span class="button-arrow" aria-hidden="true">→</span></a></section>`;
 }
 
 function renderProgress() {
   const progress = getProgress();
   const summary = getProgressSummary(progress, modules.length);
   const assessment = window.HeapwiseAssessment?.analytics();
-  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Chapter completion and lesson checks remain in course progress. Assessment sessions have their own performance history.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Lesson checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset course progress</button>' : ""}</div><div class="callout"><span class="callout-icon" aria-hidden="true">↳</span><span>Progress for all eleven modules updates as you complete chapters, exercises, and lesson-level knowledge checks. Assessment history is kept separately and is not removed by this control.</span></div></section><section class="content-panel assessment-progress-teaser"><div><span class="eyebrow">ASSESSMENT PERFORMANCE</span><h2>${assessment?.accuracy ?? 0}% accuracy</h2><p>${assessment?.totalQuestions ?? 0} answered across ${assessment?.sessions ?? 0} completed sessions · assessment history stays in this browser.</p></div><a class="button button-secondary" href="#practice">Open results and practice →</a></section>`;
+  return `${pageHeading("YOUR LEARNING JOURNEY", "Your progress, at a glance.", "Chapter completion and lesson checks remain in course progress. Assessment sessions have their own performance history.")}<section class="progress-summary" aria-label="Learning progress summary"><article class="summary-tile"><span>Course completed</span><strong>${summary.percent}%</strong></article><article class="summary-tile"><span>Modules completed</span><strong>${summary.completedModules}</strong></article><article class="summary-tile"><span>Lesson checks tried</span><strong>${summary.quizCount}</strong></article></section><section class="content-panel"><div class="section-heading"><div><h2>Course progress</h2><p>${modules.length} modules · progress is saved locally on this device</p></div>${summary.completedLessons || summary.quizCount || summary.exerciseCount ? '<button class="button button-secondary" type="button" data-action="reset-progress">Reset course progress</button>' : ""}</div><div class="callout"><span>Progress for all eleven modules updates as you complete chapters, exercises, and lesson-level knowledge checks. Assessment history is kept separately and is not removed by this control.</span></div></section><section class="content-panel assessment-progress-teaser"><div><h2>Assessment performance</h2><h3>${assessment?.accuracy ?? 0}% accuracy</h3><p>${assessment?.totalQuestions ?? 0} answered across ${assessment?.sessions ?? 0} completed sessions · assessment history stays in this browser.</p></div><a class="button button-secondary" href="#practice">Open results and practice →</a></section>`;
 }
 
 function renderAbout() {
@@ -119,9 +119,10 @@ function showToast(message) {
 function applyTheme(theme) {
   setTheme(theme);
   const dark = theme === "dark";
-  themeButton.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
-  themeButton.setAttribute("title", `Switch to ${dark ? "light" : "dark"} theme`);
-  themeButton.querySelector(".theme-glyph").textContent = dark ? "☼" : "◐";
+  const nextTheme = dark ? "light" : "dark";
+  themeButton.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+  themeButton.setAttribute("title", `Switch to ${nextTheme} theme`);
+  themeButton.textContent = `${nextTheme[0].toUpperCase()}${nextTheme.slice(1)} theme`;
 }
 
 initializeNavigation(() => renderRoute(routeFromLocation()));

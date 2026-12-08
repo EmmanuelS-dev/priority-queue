@@ -30,7 +30,7 @@
 ## Automated tests and code checks
 
 - Baseline before changes: 42 tests passed, 0 failed.
-- Final: 46 tests passed, 0 failed.
+- Final: 47 tests passed, 0 failed (includes the final read-allowed/write-denied theme fallback regression).
 - JavaScript syntax: `node --check` passed for progress, navigation, and lesson renderer.
 - `git diff --check`: passed. Git emitted only line-ending normalization warnings for touched files.
 - Added regression coverage for route-safe lesson section IDs and course storage failure fallback.

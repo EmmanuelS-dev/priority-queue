@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f1e9">
+    <meta name="theme-color" content="#f5f7f5">
     <meta name="description" content="Nexus Education by Alpha Nexus: a guided, original course in priority queues, heaps, and Heap Sort.">
     <title>Nexus Education — Alpha Nexus</title>
     <link rel="icon" type="image/svg+xml" href="assets/alpha-nexus.svg">
-    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="stylesheet" href="css/style.css?v=11">
     <script defer src="js/curriculum.js?v=5"></script>
     <script defer src="js/progress.js?v=3"></script>
     <script defer src="js/question-bank.js?v=2"></script>
     <script defer src="js/assessment-core.js?v=2"></script>
-    <script defer src="js/assessment-ui.js?v=2"></script>
-    <script defer src="js/navigation.js?v=6"></script>
-    <script defer src="js/dashboard.js?v=6"></script>
+    <script defer src="js/assessment-ui.js?v=3"></script>
+    <script defer src="js/navigation.js?v=7"></script>
+    <script defer src="js/dashboard.js?v=8"></script>
     <script defer src="lessons/module-01.js?v=2"></script>
     <script defer src="lessons/module-02.js?v=2"></script>
     <script defer src="lessons/module-03.js?v=3"></script>
@@ -26,7 +26,7 @@
     <script defer src="lessons/module-09.js?v=1"></script>
     <script defer src="lessons/module-10.js?v=1"></script>
     <script defer src="lessons/module-11.js?v=1"></script>
-    <script defer src="js/lesson-renderer.js?v=6"></script>
+    <script defer src="js/lesson-renderer.js?v=7"></script>
     <script defer src="js/heap-core.js?v=1"></script>
     <script defer src="js/heap-sort-core.js?v=1"></script>
     <script defer src="js/heap-visualizer.js?v=1"></script>
@@ -34,7 +34,7 @@
     <script defer src="js/priority-queue-simulator.js?v=1"></script>
     <script defer src="js/heap-sort-lab.js?v=1"></script>
     <script defer src="js/labs.js?v=2"></script>
-    <script defer src="js/app.js?v=8"></script>
+    <script defer src="js/app.js?v=9"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,30 +46,27 @@
         </a>
 
         <div class="sidebar-course">
-          <div class="course-avatar" aria-hidden="true">PQ</div>
-          <div class="sidebar-course-copy"><span class="eyebrow">COURSE 01</span><strong>Priority Queues<br>&amp; Heap Sort</strong></div>
+          <div class="sidebar-course-copy"><strong>Priority Queues<br>&amp; Heap Sort</strong></div>
         </div>
 
         <nav class="primary-nav" aria-label="Main menu">
-          <span class="nav-label">COURSE</span>
-          <a class="nav-link is-active" href="#overview" data-route="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
-          <a class="nav-link" href="#modules" data-route="modules"><span class="nav-icon nav-icon-grid" aria-hidden="true">▦</span>Course modules<span class="nav-count">11</span></a>
-          <a class="nav-link" href="#labs" data-route="labs"><span class="nav-icon" aria-hidden="true">⌘</span>Interactive labs<span class="nav-dot"></span></a>
-          <a class="nav-link" href="#code" data-route="code"><span class="nav-icon nav-icon-code" aria-hidden="true">&lt;/&gt;</span>Code library</a>
-          <span class="nav-label nav-label-spaced">STUDY</span>
-          <a class="nav-link" href="#practice" data-route="practice"><span class="nav-icon" aria-hidden="true">◉</span>Practice problems</a>
-          <a class="nav-link" href="#quizzes" data-route="quizzes"><span class="nav-icon" aria-hidden="true">☷</span>Knowledge checks</a>
-          <a class="nav-link" href="#progress" data-route="progress"><span class="nav-icon" aria-hidden="true">◷</span>My progress</a>
+          <a class="nav-link" href="#overview" data-route="overview">Overview</a>
+          <a class="nav-link" href="#modules" data-route="modules">Course modules<span class="nav-count">11</span></a>
+          <a class="nav-link" href="#labs" data-route="labs">Interactive labs</a>
+          <a class="nav-link" href="#code" data-route="code">Code library</a>
+          <h2 class="nav-section-heading">Study</h2>
+          <a class="nav-link" href="#practice" data-route="practice">Practice problems</a>
+          <a class="nav-link" href="#quizzes" data-route="quizzes">Knowledge checks</a>
+          <a class="nav-link" href="#progress" data-route="progress">My progress</a>
         </nav>
 
         <nav class="module-nav" aria-label="Available modules">
-          <span class="nav-label">READING PATH</span>
+          <h2 class="nav-section-heading">Course modules</h2>
           <div id="sidebar-modules"></div>
           <a class="module-nav-all" href="#modules">View all eleven modules <span aria-hidden="true">→</span></a>
         </nav>
 
         <div class="sidebar-bottom">
-          <div class="sidebar-note"><span class="note-spark" aria-hidden="true">✳</span><p><strong>Small steps,</strong><br>strong foundations.</p><span class="note-line" aria-hidden="true"></span></div>
           <div class="sidebar-footer"><span class="status-indicator"></span><span>Self-paced learning</span><button class="icon-button help-button" aria-label="About this course" data-route="about" type="button">?</button></div>
         </div>
       </aside>
@@ -81,12 +78,11 @@
           <div class="breadcrumb"><span>Learning path</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
           <div class="topbar-actions">
             <div class="course-progress-mini" aria-label="Course progress">
-              <span>COURSE PROGRESS</span><strong id="top-progress-label">0%</strong>
+              <span>Progress</span><strong id="top-progress-label">0%</strong>
               <div class="mini-progress-track"><span id="top-progress-bar"></span></div>
             </div>
             <span class="topbar-divider"></span>
-            <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme" type="button"><span class="theme-glyph" aria-hidden="true">◐</span></button>
-            <div class="profile-chip" aria-label="Your learning space"><span class="profile-avatar">L</span><span class="profile-name">Learner</span><span class="profile-chevron" aria-hidden="true">⌄</span></div>
+            <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme" type="button">Theme</button>
           </div>
         </header>
 
