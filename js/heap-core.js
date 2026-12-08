@@ -136,7 +136,116 @@ function buildTrace(values, type, capacity, sourceType = type, operation = "buil
   t.record("complete", "Construction complete. Every parent-child edge satisfies " + type + "-heap order.", { type, highlights: { active: a.length ? [0] : [], root: a.length > 0 } });
   return t.finish({ type });
 }
-const core = { parentIndex, childIndices, isHeap, insertTrace, extractTrace, peekTrace, clearTrace, buildTrace };
+function isHeapWith(values, type, outranks) {
+  if (!Array.isArray(values) || !validTypes.has(type) || typeof outranks !== "function") return false;
+  for (let i = 1; i < values.length; i += 1) if (outranks(values[i], values[parentIndex(i)], type)) return false;
+  return true;
+}
+function validateItems(values, type, capacity, outranks) {
+  if (!validTypes.has(type)) throw new TypeError("Heap type must be min or max.");
+  if (!Array.isArray(values) || typeof outranks !== "function") throw new TypeError("Heap values and an ordering function are required.");
+  if (!Number.isInteger(capacity) || capacity < 1 || values.length > capacity) throw new RangeError("Invalid heap capacity.");
+}
+function itemRecorder(initial, type, operation, outranks, initialType = type) {
+  const values = initial.slice(), steps = [];
+  let comparisons = 0, swaps = 0;
+  function record(phase, explanation, details = {}) {
+    steps.push({ operation, phase, type: details.type || type, array: values.slice(),
+      highlights: { active: (details.highlights?.active || []).slice(), compare: (details.highlights?.compare || []).slice(), swap: (details.highlights?.swap || []).slice(), root: details.highlights?.root !== false },
+      indices: (details.indices || []).slice(), comparison: details.comparison || null, explanation, comparisons, swaps });
+  }
+  record("initial", "Starting state for " + operation + ".", { type: initialType, highlights: { active: initial.length ? [0] : [], root: true } });
+  return { values, steps, record, compare(n = 1) { comparisons += n; }, swap() { swaps += 1; },
+    finish(extra = {}) {
+      const finalType = extra.type || type;
+      if (!isHeapWith(values, finalType, outranks)) throw new Error(operation + " ended without satisfying the " + finalType + "-heap property.");
+      return { operation, type: finalType, initialType, initialArray: initial.slice(), finalArray: values.slice(), comparisons, swaps, steps, ...extra };
+    } };
+}
+function itemError(values, type, operation, message, outranks) {
+  const t = itemRecorder(values, type, operation, outranks);
+  t.record("error", message, { highlights: { root: false } });
+  return { operation, type, initialType: type, initialArray: values.slice(), finalArray: values.slice(), comparisons: 0, swaps: 0, steps: t.steps, error: message };
+}
+function insertItemTrace(values, type, item, capacity, outranks, label = (value) => String(value)) {
+  validateItems(values, type, capacity, outranks);
+  if (values.length >= capacity) return itemError(values, type, "insert", "Priority queue is full (capacity " + capacity + ").", outranks);
+  const t = itemRecorder(values, type, "insert", outranks), a = t.values;
+  let i = a.length; a.push(item);
+  t.record("append", "Append " + label(item) + " at array index " + i + ". The complete-tree shape is preserved.", { highlights: { active: [i] }, indices: [i] });
+  while (i > 0) {
+    const p = parentIndex(i);
+    t.record("parent", "Parent of index " + i + " is floor((" + i + " − 1) / 2) = " + p + ".", { highlights: { active: [i], compare: [p, i] }, indices: [p, i] });
+    t.compare();
+    const bad = outranks(a[i], a[p], type);
+    t.record("compare", label(a[i]) + (bad ? " outranks " : " does not outrank ") + label(a[p]) + (bad ? "; swap to restore heap order." : "; stop sift-up."),
+      { highlights: { compare: [p, i] }, indices: [p, i], comparison: { indices: [p, i], values: [a[p], a[i]], violates: bad } });
+    if (!bad) { t.record("restored", "The parent-child ordering is valid. Heapify up is complete.", { highlights: { active: [i] }, indices: [p, i] }); break; }
+    [a[i], a[p]] = [a[p], a[i]]; t.swap();
+    t.record("swap", "Swap indices " + i + " and " + p + ". The new item moves toward the root.", { highlights: { swap: [i, p] }, indices: [i, p] }); i = p;
+  }
+  if (i === 0) t.record("restored", "The item reached the root; there is no parent edge left to check.", { highlights: { active: [0], root: true }, indices: [0] });
+  return t.finish({ value: item });
+}
+function extractItemTrace(values, type, capacity, outranks, label = (value) => String(value)) {
+  validateItems(values, type, capacity, outranks);
+  if (!values.length) return itemError(values, type, "extract", "The priority queue is empty; there is no root to extract.", outranks);
+  const t = itemRecorder(values, type, "extract", outranks), a = t.values, removed = a[0];
+  t.record("root", "Root " + label(removed) + " is the next priority-queue item and will be returned.", { highlights: { active: [0], root: true }, indices: [0] });
+  if (a.length === 1) { a.pop(); t.record("single", "Remove the only item. No heapify is needed.", { highlights: { root: false }, indices: [0] }); return t.finish({ removed }); }
+  const last = a.length - 1, replacement = a.pop(); a[0] = replacement;
+  t.record("move-last", "Move " + label(replacement) + " from index " + last + " to the root and reduce the heap size to " + a.length + ".", { highlights: { active: [0, last], root: true }, indices: [0, last] });
+  let i = 0;
+  while (true) {
+    const { left, right } = childIndices(i);
+    if (left >= a.length) { t.record("restored", "Index " + i + " is a leaf. Heapify down is complete.", { highlights: { active: [i] }, indices: [i] }); break; }
+    let best = left, childComparisons = 0;
+    if (right < a.length) { childComparisons += 1; if (outranks(a[right], a[left], type)) best = right; }
+    t.compare(childComparisons);
+    t.record("choose-child", "Choose the child with higher queue precedence: " + label(a[best]) + " at index " + best + ".", {
+      highlights: { compare: right < a.length ? [left, right] : [left] }, indices: right < a.length ? [left, right] : [left],
+      comparison: { indices: right < a.length ? [left, right] : [left], values: right < a.length ? [a[left], a[right]] : [a[left]], selected: best } });
+    t.compare();
+    const bad = outranks(a[best], a[i], type);
+    t.record("compare-parent", label(a[best]) + (bad ? " outranks " : " does not outrank ") + label(a[i]) + (bad ? "; swap." : "; the heap property is restored."),
+      { highlights: { compare: [i, best] }, indices: [i, best], comparison: { indices: [i, best], values: [a[i], a[best]], violates: bad } });
+    if (!bad) { t.record("restored", "The parent already precedes its best child. Heapify down is complete.", { highlights: { active: [i] }, indices: [i, best] }); break; }
+    [a[i], a[best]] = [a[best], a[i]]; t.swap();
+    t.record("swap", "Swap indices " + i + " and " + best + ". Continue from the child position.", { highlights: { swap: [i, best] }, indices: [i, best] }); i = best;
+  }
+  return t.finish({ removed });
+}
+function buildItemTrace(values, type, capacity, outranks, sourceType = type, operation = "build") {
+  validateItems(values, sourceType, capacity, outranks);
+  const t = itemRecorder(values, type, operation, outranks, sourceType), a = t.values;
+  if (sourceType !== type) t.record("rebuild-start", "Rebuild these items using " + type + " priority order.", { type, highlights: { active: a.map((_, i) => i).slice(0, 7) } });
+  else t.record("build-start", "Process each internal node bottom-up; its child subtrees are repaired first.", { type });
+  for (let start = Math.floor(a.length / 2) - 1; start >= 0; start -= 1) {
+    t.record("process-node", "Process heap node at index " + start + ".", { type, highlights: { active: [start] }, indices: [start] });
+    let i = start;
+    while (true) {
+      const { left, right } = childIndices(i);
+      if (left >= a.length) break;
+      let best = left, n = 0;
+      if (right < a.length) { n += 1; if (outranks(a[right], a[left], type)) best = right; }
+      t.compare(n);
+      t.record("choose-child", "Choose " + labelValue(a[best]) + " at child index " + best + " by queue precedence.", {
+        type, highlights: { compare: right < a.length ? [left, right] : [left] }, indices: right < a.length ? [left, right] : [left],
+        comparison: { indices: right < a.length ? [left, right] : [left], values: right < a.length ? [a[left], a[right]] : [a[left]], selected: best } });
+      t.compare();
+      const bad = outranks(a[best], a[i], type);
+      t.record("compare-parent", labelValue(a[best]) + (bad ? " outranks " : " does not outrank ") + labelValue(a[i]) + (bad ? "; swap." : "; this edge is valid."), { type, highlights: { compare: [i, best] }, indices: [i, best], comparison: { indices: [i, best], values: [a[i], a[best]], violates: bad } });
+      if (!bad) break;
+      [a[i], a[best]] = [a[best], a[i]]; t.swap();
+      t.record("swap", "Swap indices " + i + " and " + best + ".", { type, highlights: { swap: [i, best] }, indices: [i, best] }); i = best;
+    }
+    t.record("node-repaired", "Subtree at index " + start + " now satisfies " + type + " priority-heap order.", { type, highlights: { active: [start] }, indices: [start] });
+  }
+  t.record("complete", "Construction complete. Every parent precedes its children by queue priority.", { type, highlights: { active: a.length ? [0] : [], root: a.length > 0 } });
+  return t.finish({ type });
+}
+function labelValue(value) { return value && typeof value === "object" && "value" in value ? String(value.value) + " (p=" + value.priority + ")" : String(value); }
+const core = { parentIndex, childIndices, isHeap, insertTrace, extractTrace, peekTrace, clearTrace, buildTrace, isHeapWith, insertItemTrace, extractItemTrace, buildItemTrace };
 if (typeof globalThis !== "undefined") globalThis.HeapwiseHeapCore = core;
 if (typeof module === "object" && module.exports) module.exports = core;
 })();

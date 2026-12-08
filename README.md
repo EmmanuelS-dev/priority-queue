@@ -34,7 +34,7 @@ Each available chapter has learning objectives, original explanations, diagrams,
 10. Big-O, Big-Omega, and Big-Theta; priority queue, heap/BST, construction, and sorting comparisons; a theoretical growth SVG.
 11. Scheduling, emergency response, packet scheduling, Dijkstra, Prim, Huffman, event simulation, Top-K, and optional next topics.
 
-All eleven educational modules are available. Stage 3 has begun with Lab 01, the interactive Binary Heap Visualizer. It supports Min and Max Heap operations, deterministic step traces, playback controls, synchronized array and tree views, capacity limits, operation history, and contextual complexity notes. The Priority Queue Simulator and Heap Sort Laboratory are not implemented yet.
+All eleven educational modules are available. Stage 3 now includes Lab 01, the interactive Binary Heap Visualizer, and Lab 02, the Priority Queue Simulator. Lab 01 supports Min and Max Heap operations, deterministic step traces, playback controls, synchronized array and tree views, capacity limits, operation history, and contextual complexity notes. Lab 02 compares unsorted-array, sorted-array, and binary-heap priority queues side by side, including stable FIFO ties and live comparison, shift, and swap counts. The Heap Sort Laboratory is not implemented yet.
 
 ## Architecture
 
@@ -48,6 +48,8 @@ All eleven educational modules are available. Stage 3 has begun with Lab 01, the
       components.css        Dashboard, lesson components, diagrams, code, quizzes
       responsive.css        Tablet/mobile layouts and reading adjustments
       editorial.css         Alpha Nexus editorial design system and responsive overrides
+      visualizers.css       Lab 01 heap visualizer components
+      priority-queue.css    Lab 02 queue comparison and responsive views
     js/
       app.js                Routes, rendering, theme and delegated UI events
       navigation.js         Hash navigation, direct lesson links, and mobile navigation
@@ -57,6 +59,9 @@ All eleven educational modules are available. Stage 3 has begun with Lab 01, the
       lesson-renderer.js    Shared chapter template, C formatting, quiz/exercise UI
       heap-core.js          DOM-independent heap operations and deterministic state traces
       heap-visualizer.js    Lab 01 rendering, recorded-step playback, controls, and history
+      priority-queue-core.js Pure operations for three priority queue representations
+      priority-queue-simulator.js Lab 02 interface, visual comparison, metrics, and history
+      labs.js               Accessible Lab 01 / Lab 02 switcher within the Labs route
     lessons/
       module-01.js          Fundamentals and algorithm analysis
       module-02.js          Array concepts and operations
@@ -71,14 +76,17 @@ All eleven educational modules are available. Stage 3 has begun with Lab 01, the
       module-11.js          Priority queue and heap applications, optional learning paths
     tests/
       heap-core.test.js     Node built-in tests for heap algorithms and edge cases
+      priority-queue-core.test.js Tests for stable ties, shared results, invariants, and costs
 
 Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-11. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. Each lesson follows the existing lessons/module-05.js schema and is registered in index.html.
 
-The Labs navigation opens `#labs`. Lab 01 keeps the heap as a canonical array and derives the tree from zero-indexed parent/child relationships. Its DOM-independent core records each comparison, child choice, swap, and final state once; previous/next/playback all render that same trace. Switching heap type rebuilds the current values using bottom-up heap construction. No visualizer state is stored separately from the array.
+The Labs navigation opens `#labs`; tabs switch between Lab 01 and Lab 02 without changing routes. Lab 01 keeps the heap as a canonical array and derives the tree from zero-indexed parent/child relationships. Its DOM-independent core records each comparison, child choice, swap, and final state once; previous/next/playback all render that same trace. Switching heap type rebuilds the current values using bottom-up heap construction.
+
+Lab 02 applies the same operations to three representations of the same elements. Values, numeric priorities, stable insertion sequence numbers, and unique IDs remain distinct. Equal priorities use FIFO order in Min and Max modes. The sorted array keeps the next item at its right end, so extraction is O(1) without shifting; the unsorted array scans to select and removes in place; the heap reuses item-aware operations and traces from the existing heap core. Mode changes rebuild the sorted and heap representations from retained elements.
 
 Run the heap-core automated tests with Node's built-in test runner (Node is only needed for this optional verification command, not to run the site):
 
-    node --test tests/heap-core.test.js
+    node --test tests/heap-core.test.js tests/priority-queue-core.test.js
 
 ## Progress storage
 
