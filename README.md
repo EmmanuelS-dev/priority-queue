@@ -36,6 +36,17 @@ Each available chapter has learning objectives, original explanations, diagrams,
 
 All eleven educational modules are available. Stage 3 now includes Lab 01, the interactive Binary Heap Visualizer; Lab 02, the Priority Queue Simulator; and Lab 03, the Heap Sort Laboratory. Lab 01 supports Min and Max Heap operations, deterministic step traces, playback controls, synchronized array and tree views, capacity limits, operation history, and contextual complexity notes. Lab 02 compares unsorted-array, sorted-array, and binary-heap priority queues side by side, including stable FIFO ties and live comparison, shift, and swap counts. Lab 03 records bottom-up heap construction and each root extraction for ascending Max Heap and descending Min Heap sorts, with array/tree views, active heap boundaries, deterministic stepping/playback, and measured operation counters.
 
+### Stage 4 — Assessment and practice: complete
+
+- A tagged question bank covers all 11 modules, with 44 original questions across ten formats and three difficulty levels.
+- Practice can filter by module, topic, difficulty, question type, and length. Students can navigate questions, clear or submit answers, mark items for review, and choose immediate or end-of-set explanations.
+- Rule-based focused review favors topics below 60% after at least three attempts, recent misses, less recently seen questions, and a difficulty level informed by recent accuracy. Its selection rules are deterministic and visible.
+- Timed mock examinations support 15–60 minute durations, module selection, balanced/foundation/challenge distributions, question navigation, saved responses, review marks, a submission confirmation, and automatic submission at the stored deadline.
+- Completed practice and exam sessions include score, attempted/correct/incorrect/unanswered totals, elapsed time, module/topic metadata, selected and correct answers, explanations, and lesson links.
+- Analytics derive accuracy, average and best scores, module/topic performance, recent session trend, and review recommendations from actual completed sessions. A topic is only flagged for review after at least three answered questions and under 60% accuracy.
+- Assessment data uses a separate versioned `nexus.assessment.v1` localStorage record. Active exam responses and absolute expiry time survive refresh; answer keys are added to session snapshots only after completion. Resetting course progress does not erase assessment history.
+- Existing lesson-level quizzes and exercise completion remain available and unchanged.
+
 ## Architecture
 
     index.html
@@ -51,6 +62,7 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
       visualizers.css       Lab 01 heap visualizer components
       priority-queue.css    Lab 02 queue comparison and responsive views
       heap-sort-lab.css     Lab 03 Heap Sort visualizer and responsive views
+      assessment.css        Stage 4 assessment, practice, exam, review, and analytics views
     js/
       app.js                Routes, rendering, theme and delegated UI events
       navigation.js         Hash navigation, direct lesson links, and mobile navigation
@@ -64,6 +76,9 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
       heap-sort-lab.js      Lab 03 rendering, validation, controls, and recorded-trace playback
       priority-queue-core.js Pure operations for three priority queue representations
       priority-queue-simulator.js Lab 02 interface, visual comparison, metrics, and history
+      question-bank.js      Tagged, authored assessment questions across 11 modules
+      assessment-core.js   Question selection, scoring, persistence normalization, and analytics
+      assessment-ui.js     Practice, timed exam, result review, adaptive selection, and timer UI
       labs.js               Accessible Lab 01 / Lab 02 / Lab 03 switcher within the Labs route
     lessons/
       module-01.js          Fundamentals and algorithm analysis
@@ -81,6 +96,7 @@ All eleven educational modules are available. Stage 3 now includes Lab 01, the i
       heap-core.test.js     Node built-in tests for heap algorithms and edge cases
       priority-queue-core.test.js Tests for stable ties, shared results, invariants, and costs
       heap-sort-core.test.js Reference-sort, direction, invariant, boundary, counter, and snapshot tests for Lab 03
+      assessment-core.test.js Question coverage, filters, scoring, exam selection, analytics, adaptation, and storage tests
 
 Classic scripts load in order so the site runs from file:// or a static server. Lesson routes use #lesson-01 through #lesson-11. The shared renderer supplies chapter navigation, code blocks, checks, exercises, references, and completion controls. Each lesson follows the existing lessons/module-05.js schema and is registered in index.html.
 
@@ -90,13 +106,15 @@ Lab 02 applies the same operations to three representations of the same elements
 
 Lab 03 validates comma- or whitespace-separated safe integers (up to 15 for a readable tree), supports preset and random inputs, and invalidates a trace when the values or direction change. Its independent iterative algorithm uses bottom-up construction with `floor(n / 2) − 1`, a Max Heap for ascending output, and a Min Heap for descending output. Each immutable snapshot contains the complete array, active heap size, comparisons, swaps, heapify counts, extraction passes, highlighted indices, and an explanation. The tree is derived only from the active array prefix. Reset and playback navigate the same saved snapshots. The visualizer displays actual counters separately from theoretical O(n), O(n log n), and O(1) bounds.
 
-Run the heap-core automated tests with Node's built-in test runner (Node is only needed for this optional verification command, not to run the site):
+Run all automated tests with Node's built-in test runner (Node is only needed for optional verification, not to run the site):
 
-    node --test tests/heap-core.test.js tests/priority-queue-core.test.js tests/heap-sort-core.test.js
+    node --test tests/*.test.js
 
 ## Progress storage
 
 Progress remains in the existing versioned record under heapwise.progress.v1. Completed chapters, quiz results, completed exercises, and last position persist in the current browser. Theme preference remains under heapwise.theme. Nothing is synced to a server.
+
+Assessment sessions use a separate versioned record under `nexus.assessment.v1` so assessment data does not get removed when course progress is reset. The record contains completed session snapshots, seen question IDs, a resumable practice set, and the active examination's selected module/question IDs, saved answers, review marks, current index, and absolute deadline. Correct answers and explanations are copied into a session snapshot only after the session is submitted. The storage layer normalizes missing, older, and malformed records; all calculations can be derived from completed session responses rather than storing duplicate totals.
 
 ## C examples
 
