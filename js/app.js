@@ -58,6 +58,7 @@ function renderStudyHub(route) {
 }
 
 function renderHub(config, route) {
+  if (route === "labs" && window.HeapwiseHeapVisualizer) return window.HeapwiseHeapVisualizer.render();
   if (["code", "practice", "quizzes"].includes(route)) return renderStudyHub(route);
   return `${pageHeading(config.kicker, config.title, config.description)}<section class="content-panel empty-state"><span class="empty-state-icon" aria-hidden="true">${config.icon}</span><h2>${config.heading}</h2><p>${config.text}</p><a class="button button-secondary" href="#modules">Explore the course map <span class="button-arrow" aria-hidden="true">→</span></a></section>`;
 }
@@ -86,10 +87,13 @@ function renderRoute(route) {
   else if (route === "about") page.innerHTML = renderAbout();
   else if (/^lesson-(0[1-9]|1[01])$/.test(route)) page.innerHTML = renderLesson(route);
   else page.innerHTML = renderHub(hubs[route] || hubs.labs, route);
+  if (route === "labs") window.HeapwiseHeapVisualizer?.initialize(page);
   updateDateLabel();
   if (route.startsWith("lesson-")) window.HeapwiseLessonRenderer.initializeArrayDemos(page);
   updateProgressChrome();
-  document.title = route.startsWith("lesson-") && window.HeapwiseLessons[route]
+  document.title = route === "labs"
+    ? "LAB 01 — Binary Heap Visualizer — Nexus Education"
+    : route.startsWith("lesson-") && window.HeapwiseLessons[route]
     ? `${window.HeapwiseLessons[route].title} — Nexus Education`
     : "Nexus Education — Alpha Nexus";
   document.querySelector("#main-content").focus({ preventScroll: true });
