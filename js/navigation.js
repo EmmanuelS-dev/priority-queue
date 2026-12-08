@@ -12,8 +12,12 @@ moduleNav.innerHTML = modules.filter((module) => module.ready).map((module) => `
 
 function routeFromLocation() {
   const key = location.hash.replace(/^#/, "") || "overview";
-  if (/^lesson-(0[1-9]|1[01])$/.test(key)) return key;
-  return Object.hasOwn(routes, key) ? key : "overview";
+  if (isAppRoute(key)) return key;
+  return "overview";
+}
+
+function isAppRoute(key) {
+  return /^lesson-(0[1-9]|1[01])$/.test(key) || Object.hasOwn(routes, key);
 }
 
 function setActiveRoute(route) {
@@ -57,7 +61,7 @@ function initializeNavigation(onNavigate) {
   });
   window.addEventListener("hashchange", () => {
     const fragment = location.hash.replace(/^#/, "");
-    if (fragment && document.getElementById(fragment)) return;
+    if (!isAppRoute(fragment) && fragment && document.getElementById(fragment)) return;
     onNavigate();
   });
   menuButton.addEventListener("click", () => sidebar.classList.contains("is-open") ? closeMobileNav() : openMobileNav());
@@ -66,5 +70,5 @@ function initializeNavigation(onNavigate) {
     if (event.key === "Escape" && sidebar.classList.contains("is-open")) menuButton.focus(), closeMobileNav();
   });
 }
-window.HeapwiseNavigation = { routeFromLocation, setActiveRoute, initializeNavigation };
+window.HeapwiseNavigation = { routeFromLocation, isAppRoute, setActiveRoute, initializeNavigation };
 })();

@@ -110,6 +110,25 @@ Run all automated tests with Node's built-in test runner (Node is only needed fo
 
     node --test tests/*.test.js
 
+## Stage 5 quality and release notes
+
+- The application remains a static, client-side learning platform. Browser storage is not a server backup; data is local to the current browser profile and can be cleared by browser settings.
+- Course progress and theme changes continue to work in memory for the current page session if localStorage is unavailable or rejects a write. Those changes cannot survive a refresh until browser storage is available again.
+- Lesson section IDs are unique and do not shadow application routes such as `#practice`; lesson practice rendering is identified by section metadata.
+- The three laboratories, course progress, and assessment history use separate state boundaries. Resetting course progress does not clear assessment history.
+- Mock examinations are learning exercises, not secure or proctored exams. Their client-side state can be inspected or changed by a user with browser developer tools.
+
+### Release checks
+
+Run syntax checks for changed scripts and all core tests:
+
+    node --check js/progress.js
+    node --check js/navigation.js
+    node --check js/lesson-renderer.js
+    node --test tests/*.test.js
+
+Run a local static server with `python -m http.server 8000`, then follow the fresh-profile demonstration steps in `RELEASE_CHECKLIST.md`. Viewport overrides in the browser can check the representative widths listed there, but they do not replace physical-device or assistive-technology testing.
+
 ## Progress storage
 
 Progress remains in the existing versioned record under heapwise.progress.v1. Completed chapters, quiz results, completed exercises, and last position persist in the current browser. Theme preference remains under heapwise.theme. Nothing is synced to a server.

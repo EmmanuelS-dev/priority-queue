@@ -1,12 +1,15 @@
 (() => {
 const STORAGE_KEY = "heapwise.progress.v1";
 const THEME_KEY = "heapwise.theme";
+let volatileProgress = null;
+let volatileTheme = "light";
 
 function blankProgress() {
   return { completedLessons: [], quizResults: [], completedExercises: [], lastPosition: null };
 }
 
 function getProgress() {
+  if (volatileProgress) return { ...volatileProgress, completedLessons: [...volatileProgress.completedLessons], quizResults: [...volatileProgress.quizResults], completedExercises: [...volatileProgress.completedExercises] };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     return {
@@ -23,22 +26,42 @@ function getProgress() {
 
 function saveProgress(next) {
   const normalized = { ...blankProgress(), ...next };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-  return normalized;
+  volatileProgress = { ...normalized, completedLessons: [...normalized.completedLessons], quizResults: [...normalized.quizResults], completedExercises: [...normalized.completedExercises] };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    volatileProgress = null;
+  } catch {
+    // Keep course progress usable for this page session when browser storage is blocked or full.
+  }
+  return { ...normalized, completedLessons: [...normalized.completedLessons], quizResults: [...normalized.quizResults], completedExercises: [...normalized.completedExercises] };
 }
 
 function clearProgress() {
-  localStorage.removeItem(STORAGE_KEY);
+  volatileProgress = blankProgress();
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    volatileProgress = null;
+  } catch {
+    // The in-memory reset still applies until this page session ends.
+  }
   return blankProgress();
 }
 
 function getTheme() {
-  return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  try {
+    volatileTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    // Use the last selected theme for this page session when storage is unavailable.
+  }
+  return volatileTheme;
 }
 
 function setTheme(theme) {
-  localStorage.setItem(THEME_KEY, theme);
-  document.documentElement.dataset.theme = theme;
+  volatileTheme = theme === "dark" ? "dark" : "light";
+  try { localStorage.setItem(THEME_KEY, volatileTheme); } catch {
+    // Theme changes remain usable in memory when browser storage is unavailable.
+  }
+  document.documentElement.dataset.theme = volatileTheme;
 }
 
 function getProgressSummary(progress = getProgress(), moduleCount = 11) {

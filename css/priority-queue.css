@@ -104,7 +104,7 @@
   .pq-lab-header h1 { font-size: 34px; }
   .pq-lab-summary { width: 100%; gap: 8px; }
   .pq-lab-summary > div,.pq-lab-summary > label { min-width: 0; flex: 1; padding-left: 7px; }
-  .pq-lab-summary select { max-width: 140px; font-size: 9px; }
+  .pq-lab-summary select { width: 100%; min-width: 0; max-width: 140px; font-size: 9px; }
   .pq-entry-panel,.pq-command-panel { padding: 12px; }
   .pq-inputs { grid-template-columns: 1fr 100px; }
   .pq-inputs .button { grid-column: 1/-1; }
