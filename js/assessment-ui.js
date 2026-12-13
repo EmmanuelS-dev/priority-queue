@@ -415,7 +415,7 @@ function renderLegacyEntry(route) {
   const store = storeApi.read();
   const active = store.activeExam;
   const banner = active ? `<aside class="assessment-resume"><span><strong>Timed mock examination in progress</strong><small>It continues while you use the lesson checks. Your answers remain saved.</small></span><a class="button button-secondary" href="#practice">Resume examination</a></aside>` : "";
-  return `${banner}<section class="assessment-callout"><span>Want a focused set, timed mock exam, or performance analysis?</span><a class="button button-secondary" href="#practice">Open assessment practice →</a></section>`;
+  return `${banner}<section class="assessment-callout"><span>Ready for a longer session? Try a focused set or a timed mock exam.</span><a class="button button-secondary" href="#practice">Explore practice →</a></section>`;
 }
 
 function analytics() { return Core.calculateAnalytics(storeApi.read().history); }

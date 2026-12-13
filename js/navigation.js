@@ -4,11 +4,18 @@ const { routes, modules } = window.HeapwiseCurriculum;
 const navLinks = [...document.querySelectorAll(".nav-link[data-route]")];
 const breadcrumb = document.querySelector("#breadcrumb-current");
 const sidebar = document.querySelector("#sidebar");
+const appShell = document.querySelector(".app-shell");
 const scrim = document.querySelector("#mobile-scrim");
+const sidebarToggle = document.querySelector("#sidebar-toggle");
 const menuButton = document.querySelector("#mobile-menu");
 const moduleNav = document.querySelector("#sidebar-modules");
 
 moduleNav.innerHTML = modules.filter((module) => module.ready).map((module) => `<a class="module-nav-link" href="#lesson-${module.id}" data-module-route="lesson-${module.id}"><span>${module.id}</span><strong>${module.title}</strong></a>`).join("");
+navLinks.forEach((link) => {
+  const label = link.querySelector(".nav-count") ? link.childNodes[0].textContent.trim() : link.textContent.trim();
+  link.setAttribute("aria-label", label);
+  link.setAttribute("title", label);
+});
 
 function routeFromLocation() {
   const key = location.hash.replace(/^#/, "") || "overview";
@@ -52,6 +59,14 @@ function closeMobileNav() {
   menuButton.setAttribute("aria-label", "Open navigation");
 }
 
+function toggleSidebar() {
+  const collapsed = appShell.classList.toggle("is-sidebar-collapsed");
+  sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+  sidebarToggle.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+  sidebarToggle.setAttribute("title", collapsed ? "Expand sidebar" : "Collapse sidebar");
+  sidebarToggle.textContent = collapsed ? "›" : "‹";
+}
+
 function initializeNavigation(onNavigate) {
   document.addEventListener("click", (event) => {
     const routeTrigger = event.target.closest("[data-route]");
@@ -64,6 +79,7 @@ function initializeNavigation(onNavigate) {
     if (!isAppRoute(fragment) && fragment && document.getElementById(fragment)) return;
     onNavigate();
   });
+  sidebarToggle.addEventListener("click", toggleSidebar);
   menuButton.addEventListener("click", () => sidebar.classList.contains("is-open") ? closeMobileNav() : openMobileNav());
   scrim.addEventListener("click", closeMobileNav);
   document.addEventListener("keydown", (event) => {

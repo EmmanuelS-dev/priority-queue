@@ -37,7 +37,7 @@
 .sidebar-footer { display: flex; align-items: center; gap: 8px; padding: 15px 5px 0; color: var(--muted); font-size: 10px; }
 .status-indicator { width: 7px; height: 7px; border-radius: 50%; background: #83af85; box-shadow: 0 0 0 3px var(--surface-green); }
 .help-button { width: 23px; height: 23px; margin-left: auto; border: 1px solid var(--line); border-radius: 50%; font-size: 11px; }
-.main-panel { min-height: 100vh; margin-left: var(--sidebar); }
+.main-panel { min-height: 100vh; margin-left: var(--sidebar); transition: margin-left .22s ease; }
 .topbar { position: sticky; z-index: 10; top: 0; display: flex; height: 68px; align-items: center; justify-content: space-between; padding: 0 43px; border-bottom: 1px solid var(--line); background: color-mix(in srgb,var(--canvas) 93%,transparent); backdrop-filter: blur(14px); }
 .breadcrumb { display: flex; min-width: 0; align-items: center; gap: 11px; overflow: hidden; color: var(--muted); font-size: 11px; }
 .breadcrumb-slash { color: var(--line-strong); }
@@ -56,4 +56,5 @@
 .page-content { width: min(100%, var(--content-width)); min-height: calc(100vh - 126px); margin: 0 auto; padding: 37px 43px 48px; }
 .page-footer { display: flex; min-height: 58px; align-items: center; justify-content: space-between; padding: 0 43px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 .page-footer i { margin: 0 5px; font-style: normal; color: var(--green); }
+.sidebar-toggle { width: 34px; height: 34px; margin-right: 12px; border: 1px solid var(--line); font-size: 24px; line-height: 1; }
 .mobile-menu, .mobile-scrim { display: none; }

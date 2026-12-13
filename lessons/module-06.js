@@ -10,11 +10,104 @@ window.HeapwiseLessons["lesson-06"] = {
  {id:"heap-order",title:"3. Min heap, max heap, and valid versus invalid",html:`<p>In a <strong>max heap</strong>, every parent is ≥ its children; the root is a maximum. In a <strong>min heap</strong>, every parent is ≤ its children; the root is a minimum. Duplicates are allowed: equality at a parent-child edge satisfies either rule.</p><figure class="lesson-figure"><figcaption>Each small tree is complete. Check the parent-child inequalities to decide whether it is a heap.</figcaption><div class="heap-validity"><div class="valid"><span>VALID MAX</span><strong>[50, 30, 40, 10, 20]</strong><small>50 ≥ 30, 40; 30 ≥ 10, 20</small></div><div class="valid"><span>VALID MIN</span><strong>[4, 8, 6, 12, 9]</strong><small>4 ≤ 8, 6; 8 ≤ 12, 9</small></div><div class="invalid"><span>NOT MAX</span><strong>[50, 30, 60]</strong><small>60 is a child greater than its parent 50</small></div><div class="invalid"><span>NOT MIN</span><strong>[4, 8, 2]</strong><small>2 is a child smaller than its parent 4</small></div></div></figure><p>Only local parent-child pairs are constrained. For example, a max heap does not say whether the left subtree’s values are all greater than those in the right subtree. This is the key difference from a <strong>binary search tree (BST)</strong>: a BST puts all keys in the left subtree below a node and all keys in the right subtree above it (subject to its duplicate rule), allowing ordered search. A heap only guarantees an extreme at the root and is designed around that access.</p><div class="comparison-table-wrap"><table class="lesson-table"><thead><tr><th>Structure</th><th>Shape rule</th><th>Ordering rule</th><th>Root gives</th></tr></thead><tbody><tr><td>Ordinary binary tree</td><td>At most two children per node</td><td>None required</td><td>No value guarantee</td></tr><tr><td>Max heap</td><td>Complete</td><td>Parent ≥ children</td><td>Maximum value</td></tr><tr><td>Min heap</td><td>Complete</td><td>Parent ≤ children</td><td>Minimum value</td></tr><tr><td>Binary search tree</td><td>Binary; balance not automatic</td><td>Left keys < node < right keys (example rule)</td><td>Not necessarily global min/max without descent</td></tr></tbody></table></div><p>A heap is not the same as “heap memory” managed by <code>malloc</code> in C. Here, <em>heap</em> means the ordered complete-tree data structure.</p>`},
  {id:"array-representation",title:"4. Array indices mirror tree positions",html:`<p>Place complete-tree nodes in <strong>level order</strong>. With zero-based indexing, the root is at 0. For node i, its parent is floor((i − 1)/2), left child is 2i + 1, and right child is 2i + 2. Integer division discards the fractional part: for example, parent(5) = floor(4/2) = 2. The root has no parent, so do not apply the parent formula when i = 0.</p><p>With one-based indexing, index 0 is unused and root is 1. The parent is floor(i/2), left is 2i, and right is 2i + 1. Again, integer division is assumed. State your convention: mixing the formulas is a classic off-by-one error.</p><figure class="lesson-figure"><figcaption>The same complete max heap represented as a tree and a contiguous level-order array.</figcaption><div class="heap-array-figure"><svg class="heap-one-tree" viewBox="0 0 530 190" role="img" aria-label="Tree with values 90 at root, children 70 and 80, and leaves 35, 50, 65, 72"><path d="M265 40 160 93M265 40l105 53M160 113l-52 46M160 113l52 46M370 113l-52 46M370 113l52 46"/><g><circle cx="265" cy="35" r="19"/><text x="265" y="35">90</text><circle cx="160" cy="104" r="17"/><text x="160" y="104">70</text><circle cx="370" cy="104" r="17"/><text x="370" y="104">80</text><circle cx="108" cy="164" r="15"/><text x="108" y="164">35</text><circle cx="212" cy="164" r="15"/><text x="212" y="164">50</text><circle cx="318" cy="164" r="15"/><text x="318" y="164">65</text><circle cx="422" cy="164" r="15"/><text x="422" y="164">72</text></g></svg><div class="heap-array-cells"><span><small>0</small><b>90</b></span><span><small>1</small><b>70</b></span><span><small>2</small><b>80</b></span><span><small>3</small><b>35</b></span><span><small>4</small><b>50</b></span><span><small>5</small><b>65</b></span><span><small>6</small><b>72</b></span></div></div><p class="figure-caption">Index 1 has children 3 and 4. Index 2 has children 5 and 6.</p></figure><p>In the array shown, parent(6) = floor((6−1)/2) = 2, and the children of index 1 are 3 and 4. A child exists only when its calculated index is below the current heap size. Because a complete tree has no internal holes in level order, the array stores exactly n values in n occupied positions. This is why heaps use arrays so naturally.</p><div class="comparison-table-wrap"><table class="lesson-table"><thead><tr><th>Convention</th><th>Parent of i</th><th>Left child</th><th>Right child</th><th>Root</th></tr></thead><tbody><tr><td>Zero-based</td><td>floor((i−1)/2), i&gt;0</td><td>2i+1</td><td>2i+2</td><td>0</td></tr><tr><td>One-based</td><td>floor(i/2), i&gt;1</td><td>2i</td><td>2i+1</td><td>1</td></tr></tbody></table></div><p>An arbitrary binary tree may not be complete. A linked representation stores each node’s value and left/right pointers; a missing child is <code>NULL</code>. It supports irregular shapes without empty array gaps but uses pointer fields and allocation for each node. Heap arrays trade those pointers for index arithmetic.</p>`},
  {id:"c-examples",title:"5. C11: calculate indices and check heap order",html:`<p>The first program prints a complete tree level by level from its zero-based array, calculates the children of index 1, and shows the equivalent one-based formulas. The second validates max-heap and min-heap order by checking each non-root item against its parent. The validator assumes the array represents a complete tree; heap order alone cannot check shape if input is not level-order compact.</p>`},
- {id: "module-06-practice", kind: "practice", title:"6. Practice and knowledge check",html:`<p>Use the parent-child comparisons directly. Do not sort the values mentally or compare siblings: heap order only constrains edges from a parent to its children.</p>`}
+ {id: "module-06-practice", kind: "practice", title:"6. Practice and knowledge check",html:`<p>Use the parent-child comparisons directly. Do not sort the values mentally or compare siblings: heap order only constrains edges from a parent to its children.</p>`},
  ],
  code:[
- {title:"Array indices and tree-like display",purpose:"A compact level-order array can be printed by level. For a complete tree, index arithmetic finds parent and child positions without storing pointers.",input:"Built-in array: 90, 70, 80, 35, 50, 65, 72",output:"level 0: 90\nlevel 1: 70 80\nlevel 2: 35 50 65 72\nzero-based children of 1: 3, 4\none-based children of 2: 4, 5",complexity:"Displaying the n values takes Θ(n) time; index formulas take Θ(1) each; auxiliary space Θ(1).",code:`#include <stdio.h>\n\nint main(void) {\n    const int heap[] = {90, 70, 80, 35, 50, 65, 72};\n    const int size = (int)(sizeof heap / sizeof heap[0]);\n    int levelStart = 0;\n    int levelWidth = 1;\n    int level = 0;\n\n    while (levelStart < size) {\n        int end = levelStart + levelWidth;\n        if (end > size) end = size;\n        printf("level %d:", level);\n        for (int i = levelStart; i < end; ++i) printf(" %d", heap[i]);\n        putchar('\\n');\n        levelStart = end;\n        levelWidth *= 2;\n        ++level;\n    }\n\n    const int index = 1;\n    const int left = 2 * index + 1;\n    const int right = 2 * index + 2;\n    printf("zero-based children of %d: %d, %d\\n", index, left, right);\n\n    const int oneBasedIndex = index + 1;\n    printf("one-based children of %d: %d, %d\\n", oneBasedIndex,\n           2 * oneBasedIndex, 2 * oneBasedIndex + 1);\n    return 0;\n}`},
- {title:"Check max-heap and min-heap order",purpose:"Each non-root node has exactly one parent in a complete-tree array. A violating parent-child pair is enough to reject the requested heap order.",input:"A={90,70,80,35,50,65,72}; B={4,8,2}",output:"A is max heap: yes\nA is min heap: no\nB is max heap: no\nB is min heap: no",complexity:"Each check takes Θ(n) time and Θ(1) auxiliary space.",code:`#include <stdbool.h>\n#include <stdio.h>\n\nbool hasHeapOrder(const int values[], int size, bool isMaxHeap) {\n    for (int child = 1; child < size; ++child) {\n        int parent = (child - 1) / 2;\n        if (isMaxHeap && values[parent] < values[child]) return false;\n        if (!isMaxHeap && values[parent] > values[child]) return false;\n    }\n    return true;\n}\n\nint main(void) {\n    const int maxCandidate[] = {90, 70, 80, 35, 50, 65, 72};\n    const int invalidCandidate[] = {4, 8, 2};\n    const int maxSize = (int)(sizeof maxCandidate / sizeof maxCandidate[0]);\n    const int invalidSize = (int)(sizeof invalidCandidate / sizeof invalidCandidate[0]);\n\n    printf("A is max heap: %s\\n", hasHeapOrder(maxCandidate, maxSize, true) ? "yes" : "no");\n    printf("A is min heap: %s\\n", hasHeapOrder(maxCandidate, maxSize, false) ? "yes" : "no");\n    printf("B is max heap: %s\\n", hasHeapOrder(invalidCandidate, invalidSize, true) ? "yes" : "no");\n    printf("B is min heap: %s\\n", hasHeapOrder(invalidCandidate, invalidSize, false) ? "yes" : "no");\n    return 0;\n}`}
+ {
+  title: "Array indices and tree-like display",
+  purpose: "A compact level-order array can be printed by level. For a complete tree, index arithmetic finds parent and child positions without storing pointers.",
+  input: "Built-in array: 90, 70, 80, 35, 50, 65, 72",
+  output: "level 0: 90\nlevel 1: 70 80\nlevel 2: 35 50 65 72\nzero-based children of 1: 3, 4\none-based children of 2: 4, 5",
+  complexity: "Displaying the n values takes Θ(n) time; index formulas take Θ(1) each; auxiliary space Θ(1).",
+  code: `#include <stdio.h>
+
+int main(void) {
+    const int heap[] = {90, 70, 80, 35, 50, 65, 72};
+    const int size = (int)(sizeof heap / sizeof heap[0]);
+    int levelStart = 0;
+    int levelWidth = 1;
+    int level = 0;
+
+    while (levelStart < size) {
+        int end = levelStart + levelWidth;
+        if (end > size) {
+            end = size;
+        }
+
+        printf("level %d:", level);
+        for (int i = levelStart; i < end; ++i) {
+            printf(" %d", heap[i]);
+        }
+
+        putchar('\\n');
+        levelStart = end;
+        levelWidth *= 2;
+        ++level;
+    }
+
+    const int index = 1;
+    const int left = 2 * index + 1;
+    const int right = 2 * index + 2;
+    printf("zero-based children of %d: %d, %d\\n", index, left, right);
+
+    const int oneBasedIndex = index + 1;
+    printf(
+        "one-based children of %d: %d, %d\\n",
+        oneBasedIndex,
+        2 * oneBasedIndex,
+        2 * oneBasedIndex + 1
+    );
+    return 0;
+}`
+ },
+ {
+  title: "Check max-heap and min-heap order",
+  purpose: "Each non-root node has exactly one parent in a complete-tree array. A violating parent-child pair is enough to reject the requested heap order.",
+  input: "A={90,70,80,35,50,65,72}; B={4,8,2}",
+  output: "A is max heap: yes\nA is min heap: no\nB is max heap: no\nB is min heap: no",
+  complexity: "Each check takes Θ(n) time and Θ(1) auxiliary space.",
+  code: `#include <stdbool.h>
+#include <stdio.h>
+
+bool hasHeapOrder(const int values[], int size, bool isMaxHeap) {
+    for (int child = 1; child < size; ++child) {
+        int parent = (child - 1) / 2;
+        if (isMaxHeap && values[parent] < values[child]) {
+            return false;
+        }
+        if (!isMaxHeap && values[parent] > values[child]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int main(void) {
+    const int maxCandidate[] = {90, 70, 80, 35, 50, 65, 72};
+    const int invalidCandidate[] = {4, 8, 2};
+    const int maxSize = (int)(sizeof maxCandidate / sizeof maxCandidate[0]);
+    const int invalidSize =
+        (int)(sizeof invalidCandidate / sizeof invalidCandidate[0]);
+
+    printf(
+        "A is max heap: %s\\n",
+        hasHeapOrder(maxCandidate, maxSize, true) ? "yes" : "no"
+    );
+    printf(
+        "A is min heap: %s\\n",
+        hasHeapOrder(maxCandidate, maxSize, false) ? "yes" : "no"
+    );
+    printf(
+        "B is max heap: %s\\n",
+        hasHeapOrder(invalidCandidate, invalidSize, true) ? "yes" : "no"
+    );
+    printf(
+        "B is min heap: %s\\n",
+        hasHeapOrder(invalidCandidate, invalidSize, false) ? "yes" : "no"
+    );
+    return 0;
+}`
+ }
  ],
  mistakes:["Checking only the root. Every parent-child edge must obey heap order.","Assuming heap order implies a sorted array or a BST-like left/right subtree rule.","Confusing a full tree (nodes have 0 or 2 children) with a complete tree (levels fill left to right).","Applying zero-based formulas to one-based indices, or evaluating a root parent formula as if it existed.","Calling the data structure a heap because C malloc uses heap memory; these are different meanings."],
  exercises:[

@@ -8,6 +8,8 @@
 }
 @media (max-width: 850px) {
   :root { --sidebar: 242px; }
+  .app-shell.is-sidebar-collapsed { --sidebar: 242px; }
+  .sidebar-toggle { display: none; }
   .sidebar { transform: translateX(-101%); transition: transform .22s ease; box-shadow: var(--shadow); }
   .sidebar.is-open { transform: translateX(0); }
   .mobile-scrim:not([hidden]) { position: fixed; z-index: 15; inset: 0; display: block; background: rgb(16 27 20 / 32%); }
